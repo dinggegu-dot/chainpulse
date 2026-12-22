@@ -1,14 +1,14 @@
-# Industrial Cognition & Market Pulse · 产业认知与实时市场观察系统
+# ChainPulse · 链脉 — 产业认知与实时市场观察系统
 
 > **在 AI 高速重构社会每一个产业的时代，从产业变迁理解世界的构成与未来核心增量；再以工程化的实时观察系统，把产业认知与市场脉搏连成闭环。**
 
 这是一个 **AI Works 开源设计与方法论仓库**：完整公开整套个人交易研究系统的 **第一层「产业认知 Agent Skills 套件与四级产业链穿刺架构」** 以及 **第二层「零堆积双速实时行情总线与多维市场观察架构」**，同时通过标准 `BYOS（Bring Your Own Signal）` 协议将私有数据分析方法、选股指标与实盘数据严格物理隔离在本机。
 
-[![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-0e7490?style=flat-square)](https://dinggegu-dot.github.io/industrial-cognition-public/)
+[![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-0e7490?style=flat-square)](https://dinggegu-dot.github.io/chainpulse/)
 [![Open Skills](https://img.shields.io/badge/Agent_Skills-3_Packaged-b4832c?style=flat-square)](./skills/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e293b?style=flat-square)](./LICENSE)
 
-[核心理念](#为什么从产业认知出发) · [在线交互展厅](https://dinggegu-dot.github.io/industrial-cognition-public/) · [双引擎架构](#双引擎系统架构与公开边界) · [开源产业 Skills](#开源核心三大产业认知-agent-skills) · [实时监控与观察架构](#第二引擎实时行情监控与客观观察设计) · [快速使用](#快速开始与本地校验) · [边界声明](./docs/security-and-boundary.md)
+[核心理念](#为什么从产业认知出发) · [在线交互展厅](https://dinggegu-dot.github.io/chainpulse/) · [双引擎架构](#双引擎系统架构与公开边界) · [开源产业 Skills](#开源核心三大产业认知-agent-skills) · [实时监控与观察架构](#第二引擎实时行情监控与客观观察设计) · [快速使用](#快速开始与本地校验) · [边界声明](./docs/security-and-boundary.md)
 
 ---
 
@@ -25,7 +25,7 @@
 
 ## 在线交互式设计展厅（Live Showcase）
 
-无需配置后端或行情 Token，直接打开 **[在线静态交互展厅 ↗](https://dinggegu-dot.github.io/industrial-cognition-public/)**（纯原生 HTML/CSS/JS，零外部依赖，全部为公开产业结构与教学合成模拟数据），即可直观体验四项核心设计：
+无需配置后端或行情 Token，直接打开 **[ChainPulse 在线静态交互展厅 ↗](https://dinggegu-dot.github.io/chainpulse/)**（纯原生 HTML/CSS/JS，零外部依赖，全部为公开产业结构与教学合成模拟数据），即可直观体验四项核心设计：
 
 - **01 · 产业认知四级穿刺图谱**：交互展开「具身智能·物理 AI」「AI 算力与高速互联」「AIDC 电力与特高压电网」3 条旗舰链的 `L1–L4` 节点、六大行业商业本质原型与活逻辑五态时间线；
 - **02 · 双速内存实时总线与四态工作流模拟**：切换 `2s/15s 盘中`、`60s 后台降频`、`0 CPU 休市休眠` 与 `除权校准` 状态，体验 7 大宏观阵营资金流与链内子环节传棒视图；
@@ -81,7 +81,7 @@
 ## 仓库目录结构
 
 ```text
-industrial-cognition-public/
+chainpulse/
 ├── README.md                                # 系统设计白皮书与总入口
 ├── LICENSE                                  # MIT License
 ├── docs/
@@ -104,8 +104,8 @@ industrial-cognition-public/
 ### 1. 安装开源产业认知 Skills
 
 ```sh
-git clone https://github.com/dinggegu-dot/industrial-cognition-public.git
-cd industrial-cognition-public
+git clone https://github.com/dinggegu-dot/chainpulse.git
+cd chainpulse
 
 # 复制到 Antigravity / .agents（或 ~/.claude/skills、~/.codex/skills）
 mkdir -p .agents/skills

@@ -430,21 +430,21 @@ window.SHOWCASE_DATA = {
       title: "产业链核心环节与标的深度筛选",
       desc: "11 步推理流水线：从客观产业变化出发，找主要矛盾、从性能指标反推材料/工艺、至少向上游追两层、按 L1–L5 标定证据并执行 Missing Winner Check 与乘法一票否决。",
       schema: "skills/a-share-industrial-chain-selection/references/board-schema.json",
-      url: "https://github.com/dinggegu-dot/industrial-cognition-public/tree/main/skills/a-share-industrial-chain-selection"
+      url: "https://github.com/dinggegu-dot/chainpulse/tree/main/skills/a-share-industrial-chain-selection"
     },
     {
       name: "sector-chain-evolution",
       title: "六大行业商业原型与活逻辑状态机",
       desc: "按行业商业本质匹配 6 大原型，支持四级父子穿刺；用 proposed → strengthened → revised → contested → invalidated 状态机追踪逻辑演化，并维护 A/B 双轨反查闭环。",
       schema: "skills/sector-chain-evolution/references/chain-state-schema.json",
-      url: "https://github.com/dinggegu-dot/industrial-cognition-public/tree/main/skills/sector-chain-evolution"
+      url: "https://github.com/dinggegu-dot/chainpulse/tree/main/skills/sector-chain-evolution"
     },
     {
       name: "policy-news-grading",
       title: "政策与产业情报 S/A/B/N 严苛降噪",
       desc: "按 L1–L4 信源权威度排序，用 S/A/B/N 四级漏斗挡住 90% 水稿与概念炒作，并将每条高价值增量强制锚定至 P→F→B→O→E→C 产业兑现链。",
       schema: "skills/policy-news-grading/references/catalyst-schema.json",
-      url: "https://github.com/dinggegu-dot/industrial-cognition-public/tree/main/skills/policy-news-grading"
+      url: "https://github.com/dinggegu-dot/chainpulse/tree/main/skills/policy-news-grading"
     }
   ],
 

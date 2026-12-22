@@ -1,4 +1,4 @@
-/* Industrial Cognition & Market Pulse — Public Interactive Showcase
+/* ChainPulse · 链脉 — Public Interactive Showcase
  * Pure DOM node construction (zero raw HTML string injection, zero inline styles, zero dependencies).
  */
 (function () {

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Clean-Room Public Release Gatekeeper for industrial-cognition-public.
+Clean-Room Public Release Gatekeeper for ChainPulse (chainpulse).
 
 Uses strictly generic hygiene rules inside the public repository (zero private terms
 hardcoded in public source) and optionally loads maintainer-only private redline
