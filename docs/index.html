@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Industrial Cognition &amp; Market Pulse — 产业认知与实时市场观察系统公开设计展厅</title>
+  <meta name="description" content="AI 重构时代的产业认知与实时市场观察系统公开设计展厅：开源产业链四级穿刺与活逻辑 Skills、双速内存实时行情总线架构与 BYOS 私有内核隔离设计。">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./showcase/style.css">
+  <script defer src="./showcase/data.js"></script>
+  <script defer src="./showcase/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Obsidian Pulse Header -->
+    <header class="pulsebar" role="banner">
+      <div class="pulsebar-left">
+        <span class="brand-badge" aria-hidden="true">IC</span>
+        <div class="brand-title">
+          <strong>INDUSTRIAL COGNITION</strong>
+          <small>PUBLIC SYSTEM DESIGN SHOWCASE</small>
+        </div>
+        <span class="pill-boundary" title="本展厅仅含公开产业结构与教学合成模拟数据，不含私有选股指标与实盘数据">
+          <span class="dot-teal"></span>开源架构 · 合成演示数据
+        </span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="系统设计视图切换">
+        <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="stage" data-tab="chains" id="tab-chains">
+          <span class="tab-key">1</span><span>产业认知图谱</span>
+        </button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="pulse" id="tab-pulse">
+          <span class="tab-key">2</span><span>实时总线与观察</span>
+        </button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="boundary" id="tab-boundary">
+          <span class="tab-key">3</span><span>客观档案与边界</span>
+        </button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="skills" id="tab-skills">
+          <span class="tab-key">4</span><span>开源 Skills 试算</span>
+        </button>
+      </nav>
+
+      <div class="pulsebar-right">
+        <a class="top-link" href="https://github.com/dinggegu-dot/industrial-cognition-public" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+        <a class="top-link top-link-gold" href="https://dinggegu-dot.github.io/" target="_blank" rel="noopener noreferrer">AI Works 主页 ↗</a>
+      </div>
+    </header>
+
+    <!-- Editorial Hero Strip -->
+    <section class="hero-strip" aria-label="系统运作核心逻辑">
+      <div class="hero-copy">
+        <div class="eyebrow">TWO-STAGE COGNITIVE ARCHITECTURE · AI ERA</div>
+        <h1>先以产业链变迁认知世界增量，再用实时系统连接市场脉搏。</h1>
+        <p>
+          在 AI 重构千行百业的时代，本系统将<strong>「产业认知层（开源 Agent Skills + 四级穿刺拓扑 + 活逻辑演化）」</strong>与<strong>「实时行情监控与客观观察架构」</strong>彻底解耦于个人私有信号内核（BYOS），既沉淀可复用的产业研究范式，又严密保护私有数据分析方法与实盘隐私。
+        </p>
+      </div>
+      <div class="hero-stats" aria-label="公开设计概览">
+        <div class="stat-cell">
+          <span class="stat-k">开源技能套件</span>
+          <strong class="stat-v">3 Skills</strong>
+          <span class="stat-sub">筛选 · 演化 · 情报降噪</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">商业本质原型</span>
+          <strong class="stat-v">6 Archetypes</strong>
+          <span class="stat-sub">拒绝全行业套硬件模板</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">双速内存总线</span>
+          <strong class="stat-v">2s / 15s</strong>
+          <span class="stat-sub">0 磁盘堆积 · 休市 0 CPU</span>
+        </div>
+        <div class="stat-cell stat-cell-dark">
+          <span class="stat-k">私有指标内核</span>
+          <strong class="stat-v">Redacted</strong>
+          <span class="stat-sub">SignalPlugin 物理隔离</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage" id="stage" role="tabpanel" aria-labelledby="tab-chains"></main>
+
+    <!-- Quiet Footer -->
+    <footer class="footer-bar">
+      <span>Industrial Cognition &amp; Market Pulse · MIT Public Architecture &amp; Skills Showcase</span>
+      <span class="footer-warn">声明：页面所有行情曲线、阵营热度与示范标的均为教学合成数据，仅展示方法论与系统设计，绝不构成任何投资建议。</span>
+    </footer>
+  </div>
+</body>
+</html>

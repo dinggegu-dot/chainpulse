@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "scope": "Public observation schema showing WHAT objective dimensions the system tracks after industrial chain mapping, without exposing proprietary indicator formulas or private execution rules.",
+  "layers": [
+    {
+      "layer_id": "macro_camp_rotation",
+      "name": "七大宏观产业阵营资金流向观察",
+      "question": "全市场资金正在向哪些实体产业阵营迁移，哪些阵营正在逆势承接？",
+      "camps": [
+        "硬科技与 AI 算力",
+        "电网与 AIDC 电力基建",
+        "高端制造与具身智能",
+        "农牧与必选消费医药",
+        "资源与基础材料周期",
+        "高股息现金流底仓",
+        "金融与地产链情绪"
+      ],
+      "public_observation_fields": [
+        "turnover_share_pct",
+        "turnover_weighted_return",
+        "breadth_pct_above_trend_baseline",
+        "contrarian_resilience_tag"
+      ],
+      "private_redacted": [
+        "proprietary_position_valve_formula",
+        "derivative_timing_weights"
+      ]
+    },
+    {
+      "layer_id": "intra_chain_relay",
+      "name": "产业链内子环节景气传棒观察",
+      "question": "在同一条 AI 重构产业链内，资金与景气度正从整机/前排向哪一级上游细分卡点传导？",
+      "zones": [
+        {
+          "id": "pioneer_divergence",
+          "label": "先锋分歧区",
+          "meaning": "前期领涨环节已充分反映预期，进入放量换手与兑现检验阶段"
+        },
+        {
+          "id": "active_relay",
+          "label": "当值主攻区",
+          "meaning": "量价与催化共振，承接主线景气扩散的核心细分环节"
+        },
+        {
+          "id": "upstream_coiling",
+          "label": "上游蓄势潜伏区",
+          "meaning": "同链逻辑顺畅、处于 3–4 级上游材料/设备卡点，等待基本面与流动性共振"
+        }
+      ],
+      "public_observation_fields": [
+        "subsegment_relative_strength_rank",
+        "subsegment_turnover_expansion_ratio",
+        "evidence_maturity_distribution"
+      ],
+      "private_redacted": [
+        "entry_trigger_thresholds",
+        "proprietary_pattern_detectors"
+      ]
+    },
+    {
+      "layer_id": "entity_observation_dossier",
+      "name": "单标的客观多维观察档案",
+      "question": "把产业实锤、公告兑现、流动性结构与风控红线并列核对，避免单维度盲人摸象。",
+      "public_observation_fields": [
+        "chain_node_position_and_bottleneck",
+        "industrial_evidence_level_L1_to_L5",
+        "catalyst_stage_P_F_B_O_E_C",
+        "turnover_liquidity_and_estimated_full_day_volume",
+        "multi_timeframe_price_context_1m_to_monthly",
+        "objective_red_team_flags"
+      ],
+      "private_redacted": [
+        "proprietary_technical_buy_sell_capsules",
+        "proprietary_multi_timeframe_pattern_parameters",
+        "backtest_factor_weights_and_personal_holdings"
+      ]
+    }
+  ]
+}

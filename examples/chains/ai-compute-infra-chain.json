@@ -1,0 +1,123 @@
+{
+  "sector_id": "ai_compute_infra",
+  "sector_name": "AI 算力集群与高速互联底座（公开拓扑样板）",
+  "archetype": "tech_hardware",
+  "asof": "2026-12-22",
+  "disclaimer": "Purely educational industrial structure showcase based on public domain engineering knowledge. Not investment advice.",
+  "main_contradictions": [
+    {
+      "title": "万卡/十万卡集群下的互联带宽、信号损耗与热密度物理极限",
+      "priority": "primary",
+      "constraint": "单芯片算力逼近制程边际后，集群有效算力越来越受制于片间/柜间高速互联损耗（光互联与高速背板）以及高 TDP 机柜的液冷散热可靠性。",
+      "shift_condition": "当 1.6T 光模块/CPO 与全液冷机柜成为大集群标配，上游低介电特种材料与关键光芯片的供给弹性将决定行业利润归属。",
+      "leading_indicator": "北美与国内云厂资本开支指引、1.6T 光互联出货占比、M8 级覆铜板上游特种树脂与电子布交期"
+    },
+    {
+      "title": "先进封装产能与高带宽存储（HBM）协同瓶颈",
+      "priority": "secondary",
+      "constraint": "2.5D/3D 封装良率、测试时长与存储堆叠带宽持续制约高端算力芯片有效交付。",
+      "shift_condition": "晶圆厂与封测厂先进封装扩产爬坡完成，测试与上游特种材料成为新的边际瓶颈。",
+      "leading_indicator": "先进封装月产能扩充节奏、高端载板与特种化学品国产导入进度"
+    }
+  ],
+  "chain_nodes": [
+    {
+      "node_id": "ac_l1_interconnect",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 2,
+      "layer_name": "集群高速互联主环节",
+      "name": "1.6T 光互联与高速铜缆/背板系统",
+      "bottleneck": "224G SerDes 速率下信号衰减急剧放大，功耗、误码率与成本平衡难度跃升",
+      "localization_rate": "光模块封装全球领先，上游高端光芯片与高速基材国产替代空间显著",
+      "stage": "L4-L5",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ac_l2_pcb",
+      "parent_node_id": "ac_l1_interconnect",
+      "node_depth": 2,
+      "layer": 2,
+      "layer_name": "细分核心卡点",
+      "name": "AI 服务器超高多层高速 PCB / 覆铜板（M8 级）",
+      "bottleneck": "超低介电损耗（Df）、高频信号完整性、高厚径比钻孔与层间对准良率",
+      "localization_rate": "PCB 与中游覆铜板竞争格局清晰，真正卡脖子环节在更上游材料",
+      "stage": "L5",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ac_l3_resin_foil",
+      "parent_node_id": "ac_l2_pcb",
+      "node_depth": 3,
+      "layer": 1,
+      "layer_name": "一级上游核心材料",
+      "name": "高频高速碳氢/PPO 特种树脂、HVLP 铜箔与低介电电子布",
+      "bottleneck": "极低粗糙度铜箔表面处理与低 Df 树脂配方长期被日美龙头垄断，认证周期长达 12–18 个月",
+      "localization_rate": "处于 0→1 向 1→N 突破的关键窗口期",
+      "stage": "L3-L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ac_l4_silica",
+      "parent_node_id": "ac_l3_resin_foil",
+      "node_depth": 4,
+      "layer": 1,
+      "layer_name": "二级上游特种填料",
+      "name": "低 α 球形硅微粉与特种石英纤维原料",
+      "bottleneck": "极低放射性杂质、粒度分布一致性与表面改性直接决定覆铜板热膨胀系数与信号损耗",
+      "localization_rate": "成本占比极低但对高频性能影响大，属于典型隐形材料卡点",
+      "stage": "L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ac_l2_opt_chip",
+      "parent_node_id": "ac_l1_interconnect",
+      "node_depth": 2,
+      "layer": 1,
+      "layer_name": "细分核心卡点",
+      "name": "高端 EML / 硅光 CW 激光器芯片与耦合设备",
+      "bottleneck": "磷化铟外延生长良率与高速调制带宽，扩产周期长导致供需紧平衡",
+      "localization_rate": "海外龙头份额集中，国产头部厂商加速验证导入",
+      "stage": "L3-L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ac_l1_cooling",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 3,
+      "layer_name": "高密度机柜热管理",
+      "name": "全液冷散热架构（冷板式 / 浸没式）",
+      "bottleneck": "单机柜功率跨越 100kW+ 后，风冷触及物理天花板，零泄漏可靠性成为刚性门槛",
+      "localization_rate": "从可选升级为刚需，单机柜价值量实现非线性跃升",
+      "stage": "L4-L5",
+      "profit_retention": "medium"
+    },
+    {
+      "node_id": "ac_l2_qd_cdu",
+      "parent_node_id": "ac_l1_cooling",
+      "node_depth": 2,
+      "layer": 3,
+      "layer_name": "细分核心卡点",
+      "name": "盲插快接头（UQD）、CDU 冷却液分配单元与微通道冷板",
+      "bottleneck": "千次带压插拔零滴漏、低流阻高精度流道设计，失效一次即损毁百万元级算力节点",
+      "localization_rate": "海外快接头长期高溢价，国内通过严格可靠性认证的厂商逐步切入",
+      "stage": "L4",
+      "profit_retention": "high"
+    }
+  ],
+  "companies": [
+    {
+      "entity_id": "EXAMPLE-AC-01",
+      "name": "示范角色 · 高频高速特种树脂/铜箔材料突破者（匿名示例）",
+      "node_id": "ac_l3_resin_foil",
+      "product": "M8 级覆铜板用低介电特种树脂 / HVLP 铜箔",
+      "evidence_level": "L3-L4",
+      "evidence_summary": "示例口径：成本占比低、性能影响大、认证周期长，最符合「上游两层穿刺」的高壁垒隐形利润池特征。",
+      "evidence_date": "2026-12-22",
+      "tier": "C",
+      "score_total": 85,
+      "falsification": "若覆铜板头部客户验证延期超过两季，或海外材料龙头大幅降价扩产则预期差收窄。"
+    }
+  ]
+}

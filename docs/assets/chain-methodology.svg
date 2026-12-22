@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="Industrial Chain Four-Level Penetration and Living Thesis Evolution">
+  <defs>
+    <pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e5e0d4" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b4832c"/>
+    </marker>
+    <style>
+      .t-sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, sans-serif; }
+      .t-mono { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" rx="14" fill="#f6f4ee"/>
+  <rect width="1200" height="540" rx="14" fill="url(#grid2)" opacity="0.72"/>
+  <rect x="1" y="1" width="1198" height="538" rx="13" fill="none" stroke="#d5cfc0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="48" fill="#0f1419" font-size="20" font-weight="800" class="t-sans">产业认知四级穿刺与活逻辑演化流水线（Engine I · Open Methodology）</text>
+  <text x="36" y="70" fill="#525d69" font-size="12.5" class="t-sans">拒绝从“概念标签”找股票：从 AI 重构引发的客观物理/经济变化出发，穿透至利润真正留存的上游核心卡点</text>
+
+  <!-- Row 1: 5-step horizontal pipeline -->
+  <!-- Step 1 -->
+  <rect x="36" y="96" width="206" height="148" rx="8" fill="#ffffff" stroke="#0f1419" stroke-width="1.4"/>
+  <rect x="36" y="96" width="206" height="30" rx="8" fill="#0f1419"/>
+  <rect x="36" y="116" width="206" height="10" fill="#0f1419"/>
+  <text x="50" y="116" fill="#e0b35e" font-size="12" font-weight="700" class="t-mono">STEP 01 · 主要矛盾</text>
+  <text x="50" y="148" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">界定客观产业变化</text>
+  <text x="50" y="170" fill="#525d69" font-size="11.5" class="t-sans">• 识别最先限制扩张的约束</text>
+  <text x="50" y="190" fill="#525d69" font-size="11.5" class="t-sans">• 区分主矛盾与次要矛盾</text>
+  <text x="50" y="210" fill="#525d69" font-size="11.5" class="t-sans">• 寻找量变→质变临界点</text>
+  <text x="50" y="230" fill="#0e7490" font-size="11" font-weight="600" class="t-sans">例：100kW+ 机柜撞上风冷极限</text>
+
+  <line x1="242" y1="170" x2="266" y2="170" stroke="#b4832c" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 2 -->
+  <rect x="270" y="96" width="206" height="148" rx="8" fill="#ffffff" stroke="#0e7490" stroke-width="1.4"/>
+  <rect x="270" y="96" width="206" height="30" rx="8" fill="#0e7490"/>
+  <rect x="270" y="116" width="206" height="10" fill="#0e7490"/>
+  <text x="284" y="116" fill="#ffffff" font-size="12" font-weight="700" class="t-mono">STEP 02 · 上游穿刺</text>
+  <text x="284" y="148" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">性能反推 + 向上追两层</text>
+  <text x="284" y="170" fill="#525d69" font-size="11.5" class="t-sans">• L1 主环节 → L2 细分卡点</text>
+  <text x="284" y="190" fill="#525d69" font-size="11.5" class="t-sans">• L3 一级上游设备与材料</text>
+  <text x="284" y="210" fill="#525d69" font-size="11.5" class="t-sans">• L4 二级特种原料与单体</text>
+  <text x="284" y="230" fill="#0e7490" font-size="11" font-weight="600" class="t-sans">找成本占比低、失效代价高环节</text>
+
+  <line x1="476" y1="170" x2="500" y2="170" stroke="#b4832c" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 3 -->
+  <rect x="504" y="96" width="206" height="148" rx="8" fill="#ffffff" stroke="#b4832c" stroke-width="1.4"/>
+  <rect x="504" y="96" width="206" height="30" rx="8" fill="#b4832c"/>
+  <rect x="504" y="116" width="206" height="10" fill="#b4832c"/>
+  <text x="518" y="116" fill="#ffffff" font-size="12" font-weight="700" class="t-mono">STEP 03 · 证据硬闸</text>
+  <text x="518" y="148" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">L1–L5 产业化五级实锤</text>
+  <text x="518" y="170" fill="#525d69" font-size="11.5" class="t-sans">• L1 研发 / L2 送样仅入观察</text>
+  <text x="518" y="190" fill="#525d69" font-size="11.5" class="t-sans">• L3 认证 / L4 小批 / L5 量产</text>
+  <text x="518" y="210" fill="#525d69" font-size="11.5" class="t-sans">• 先查海外垄断，再核国产突破</text>
+  <text x="518" y="230" fill="#92400e" font-size="11" font-weight="600" class="t-sans">严禁把“战略合作”当量产</text>
+
+  <line x1="710" y1="170" x2="734" y2="170" stroke="#b4832c" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 4 -->
+  <rect x="738" y="96" width="206" height="148" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <rect x="738" y="96" width="206" height="30" rx="8" fill="#1e293b"/>
+  <rect x="738" y="116" width="206" height="10" fill="#1e293b"/>
+  <text x="752" y="116" fill="#e0b35e" font-size="12" font-weight="700" class="t-mono">STEP 04 · 利润留存</text>
+  <text x="752" y="148" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">100 分 + 乘法一票否决</text>
+  <text x="752" y="170" fill="#525d69" font-size="11.5" class="t-sans">• 追问谁能留住增量毛利</text>
+  <text x="752" y="190" fill="#525d69" font-size="11.5" class="t-sans">• 7 因子连乘：任一归零即淘汰</text>
+  <text x="752" y="210" fill="#525d69" font-size="11.5" class="t-sans">• 输出确定性/弹性/赔率三榜</text>
+  <text x="752" y="230" fill="#0e7490" font-size="11" font-weight="600" class="t-sans">核心 A/B/C 分级 ≠ 直接买点</text>
+
+  <line x1="944" y1="170" x2="968" y2="170" stroke="#b4832c" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 5 -->
+  <rect x="972" y="96" width="192" height="148" rx="8" fill="#ffffff" stroke="#9d174d" stroke-width="1.4"/>
+  <rect x="972" y="96" width="192" height="30" rx="8" fill="#9d174d"/>
+  <rect x="972" y="116" width="192" height="10" fill="#9d174d"/>
+  <text x="986" y="116" fill="#ffffff" font-size="12" font-weight="700" class="t-mono">STEP 05 · 反证排查</text>
+  <text x="986" y="148" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">遗漏与证伪边界</text>
+  <text x="986" y="170" fill="#525d69" font-size="11.5" class="t-sans">• Missing Winner 6 项反查</text>
+  <text x="986" y="190" fill="#525d69" font-size="11.5" class="t-sans">• 乐观/基准/悲观三路径</text>
+  <text x="986" y="210" fill="#525d69" font-size="11.5" class="t-sans">• 强制写明可观察失效条件</text>
+  <text x="986" y="230" fill="#9d174d" font-size="11" font-weight="600" class="t-sans">防坑记录永久留档不删除</text>
+
+  <!-- Row 2 Left: 6 Archetypes -->
+  <rect x="36" y="270" width="560" height="240" rx="10" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.4"/>
+  <text x="56" y="298" fill="#0f1419" font-size="15" font-weight="700" class="t-sans">六大行业商业本质原型（拒绝所有行业硬套硬件模板）</text>
+  <text x="56" y="317" fill="#64748b" font-size="11.5" class="t-sans">梳理任意新板块前先判定其商业驱动本质，再动态展开 3–6 层节点</text>
+
+  <rect x="56" y="332" width="166" height="76" rx="6" fill="#faf8f3" stroke="#d5cfc0"/>
+  <text x="68" y="352" fill="#0e7490" font-size="11" font-weight="700" class="t-mono">tech_hardware</text>
+  <text x="68" y="370" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">硬科技与精密制造</text>
+  <text x="68" y="390" fill="#64748b" font-size="10.5" class="t-sans">具身智能 / 算力 / 半导体</text>
+
+  <rect x="233" y="332" width="166" height="76" rx="6" fill="#faf8f3" stroke="#d5cfc0"/>
+  <text x="245" y="352" fill="#b4832c" font-size="11" font-weight="700" class="t-mono">resource_infra</text>
+  <text x="245" y="370" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">周期资源与基建工程</text>
+  <text x="245" y="390" fill="#64748b" font-size="10.5" class="t-sans">AIDC 电力 / 特高压 / 有色</text>
+
+  <rect x="410" y="332" width="166" height="76" rx="6" fill="#faf8f3" stroke="#d5cfc0"/>
+  <text x="422" y="352" fill="#0e7490" font-size="11" font-weight="700" class="t-mono">brand_global</text>
+  <text x="422" y="370" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">品牌与制造业出海</text>
+  <text x="422" y="390" fill="#64748b" font-size="10.5" class="t-sans">海外产能 / 渠道 / 关税敞口</text>
+
+  <rect x="56" y="420" width="166" height="76" rx="6" fill="#faf8f3" stroke="#d5cfc0"/>
+  <text x="68" y="440" fill="#12805c" font-size="11" font-weight="700" class="t-mono">agri_cycle</text>
+  <text x="68" y="458" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">农林牧渔与生物周期</text>
+  <text x="68" y="478" fill="#64748b" font-size="10.5" class="t-sans">育种 / 产能去化周期主体</text>
+
+  <rect x="233" y="420" width="166" height="76" rx="6" fill="#faf8f3" stroke="#d5cfc0"/>
+  <text x="245" y="440" fill="#5b21b6" font-size="11" font-weight="700" class="t-mono">pharma_bio</text>
+  <text x="245" y="458" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">创新药与医疗器械</text>
+  <text x="245" y="478" fill="#64748b" font-size="10.5" class="t-sans">管线临床 / 出海 BD 授权</text>
+
+  <rect x="410" y="420" width="166" height="76" rx="6" fill="#faf8f3" stroke="#d5cfc0"/>
+  <text x="422" y="440" fill="#475569" font-size="11" font-weight="700" class="t-mono">dividend_defensive</text>
+  <text x="422" y="458" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">高股息现金流底仓</text>
+  <text x="422" y="478" fill="#64748b" font-size="10.5" class="t-sans">按资产护城河分层（非线性）</text>
+
+  <!-- Row 2 Right: Living Thesis State Machine + P-F-B-O-E-C -->
+  <rect x="616" y="270" width="548" height="240" rx="10" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.4"/>
+  <text x="636" y="298" fill="#0f1419" font-size="15" font-weight="700" class="t-sans">活逻辑五态状态机 × P-F-B-O-E-C 兑现阶梯</text>
+  <text x="636" y="317" fill="#64748b" font-size="11.5" class="t-sans">新证据只触发版本化演进，绝不静默覆盖历史判断，保留完整认知复利</text>
+
+  <!-- 5 State Pills -->
+  <rect x="636" y="334" width="96" height="58" rx="6" fill="#ecfeff" stroke="#0e7490"/>
+  <text x="684" y="357" text-anchor="middle" fill="#0e7490" font-size="11" font-weight="700" class="t-mono">proposed</text>
+  <text x="684" y="376" text-anchor="middle" fill="#0f1419" font-size="11.5" class="t-sans">新提出</text>
+
+  <rect x="740" y="334" width="96" height="58" rx="6" fill="#f0fdf4" stroke="#12805c"/>
+  <text x="788" y="357" text-anchor="middle" fill="#12805c" font-size="9.8" font-weight="700" class="t-mono">strengthened</text>
+  <text x="788" y="376" text-anchor="middle" fill="#0f1419" font-size="11.5" class="t-sans">交叉强化</text>
+
+  <rect x="844" y="334" width="96" height="58" rx="6" fill="#fffbeb" stroke="#b45309"/>
+  <text x="892" y="357" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700" class="t-mono">revised</text>
+  <text x="892" y="376" text-anchor="middle" fill="#0f1419" font-size="11.5" class="t-sans">条件修正</text>
+
+  <rect x="948" y="334" width="96" height="58" rx="6" fill="#f5f3ff" stroke="#5b21b6"/>
+  <text x="996" y="357" text-anchor="middle" fill="#5b21b6" font-size="11" font-weight="700" class="t-mono">contested</text>
+  <text x="996" y="376" text-anchor="middle" fill="#0f1419" font-size="11.5" class="t-sans">多空分歧</text>
+
+  <rect x="1052" y="334" width="96" height="58" rx="6" fill="#fdf2f8" stroke="#9d174d"/>
+  <text x="1100" y="357" text-anchor="middle" fill="#9d174d" font-size="9.8" font-weight="700" class="t-mono">invalidated</text>
+  <text x="1100" y="376" text-anchor="middle" fill="#0f1419" font-size="11.5" class="t-sans">证伪归档</text>
+
+  <!-- P-F-B-O-E-C bar -->
+  <rect x="636" y="412" width="512" height="82" rx="8" fill="#0f1419"/>
+  <text x="652" y="435" fill="#e0b35e" font-size="11.5" font-weight="700" class="t-mono">P-F-B-O-E-C 产业兑现进度尺（每条 S/A 级情报强制锚定）</text>
+  <text x="652" y="460" fill="#ffffff" font-size="12" font-weight="700" class="t-sans">P 政策细则 → F 融资立项 → B 招采中标 → O 批量订单 → E 业绩释放 → C 现金回款</text>
+  <text x="652" y="481" fill="#94a3b8" font-size="11" class="t-sans">把“宏大叙事”拆成可按月核验的客观里程碑，区分尚未定价的早期催化与充分计价的尾声。</text>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Industrial Cognition and Market Pulse Dual-Engine Architecture">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e5e0d4" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b4832c"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0e7490"/>
+    </marker>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t-sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif; }
+      .t-mono { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="660" rx="14" fill="#f6f4ee"/>
+  <rect width="1200" height="660" rx="14" fill="url(#grid)" opacity="0.72"/>
+  <rect x="1" y="1" width="1198" height="658" rx="13" fill="none" stroke="#d5cfc0" stroke-width="1.5"/>
+
+  <!-- Top Title Band -->
+  <rect x="28" y="24" width="1144" height="72" rx="10" fill="#0f1419"/>
+  <rect x="44" y="42" width="36" height="36" rx="5" fill="#07090b" stroke="#e0b35e" stroke-width="1.2"/>
+  <text x="62" y="65" text-anchor="middle" fill="#e0b35e" font-size="14" font-weight="800" class="t-mono">IC</text>
+  <text x="96" y="55" fill="#ffffff" font-size="19" font-weight="700" class="t-sans">产业认知与实时市场观察系统 · 双引擎架构与公开边界全景</text>
+  <text x="96" y="77" fill="#cbd5e1" font-size="10.8" class="t-mono">FROM INDUSTRIAL COGNITION TO MARKET PULSE · OPEN SKILLS · BYOS ARCHITECTURE</text>
+
+  <!-- Legend pills on right of header -->
+  <rect x="866" y="42" width="136" height="26" rx="13" fill="rgba(14,116,144,0.28)" stroke="#38bdf8" stroke-width="1"/>
+  <text x="934" y="59" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="700" class="t-sans">开放方法与架构</text>
+  <rect x="1014" y="42" width="142" height="26" rx="13" fill="rgba(180,131,44,0.24)" stroke="#e0b35e" stroke-width="1"/>
+  <text x="1085" y="59" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="700" class="t-sans">私有内核物理隔离</text>
+
+  <!-- ENGINE I: LEFT PANEL (OPEN-SOURCED) -->
+  <rect x="28" y="116" width="528" height="404" rx="10" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"/>
+  <rect x="28" y="116" width="528" height="44" rx="10" fill="#0e7490"/>
+  <rect x="28" y="148" width="528" height="12" fill="#0e7490"/>
+  <text x="48" y="143" fill="#ffffff" font-size="15" font-weight="700" class="t-sans">第一引擎 · 产业认知与演化层（完全开源）</text>
+  <text x="536" y="143" text-anchor="end" fill="#cffafe" font-size="11" font-weight="700" class="t-mono">ENGINE I · OPEN SKILLS</text>
+
+  <!-- E1 Block 1: Intelligence Funnel -->
+  <rect x="48" y="176" width="488" height="72" rx="8" fill="#faf8f3" stroke="#d5cfc0" stroke-width="1.2"/>
+  <rect x="48" y="176" width="5" height="72" rx="2" fill="#0e7490"/>
+  <text x="66" y="198" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">① 情报与研报降噪入口 · policy-news-grading</text>
+  <text x="66" y="218" fill="#475569" font-size="12" class="t-sans">上游研报知识库（AFR）+ 公告/招采/行业数据 → L1–L4 信源权威分级</text>
+  <text x="66" y="236" fill="#0e7490" font-size="11.5" font-weight="600" class="t-mono">S / A / B / N 四级漏斗（拦截 90% 水稿）· 锚定 P → F → B → O → E → C 兑现链</text>
+
+  <!-- Arrow E1 1->2 -->
+  <line x1="292" y1="248" x2="292" y2="270" stroke="#0e7490" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- E1 Block 2: Chain Topology & Living Thesis -->
+  <rect x="48" y="274" width="488" height="92" rx="8" fill="#faf8f3" stroke="#d5cfc0" stroke-width="1.2"/>
+  <rect x="48" y="274" width="5" height="92" rx="2" fill="#b4832c"/>
+  <text x="66" y="296" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">② 多行业原型与四级产业链穿刺 · sector-chain-evolution</text>
+  <text x="66" y="316" fill="#475569" font-size="12" class="t-sans">按商业本质匹配 6 大原型（硬科技/生物周期/出海/红利/医药/资源基建）</text>
+  <text x="66" y="335" fill="#475569" font-size="12" class="t-sans">四级穿刺：主环节 → 细分卡点 → 一级上游设备材料 → 二级特种原料</text>
+  <text x="66" y="354" fill="#92400e" font-size="10.2" font-weight="600" class="t-mono">状态机: proposed → strengthened → revised → contested → invalidated</text>
+
+  <!-- Arrow E1 2->3 -->
+  <line x1="292" y1="366" x2="292" y2="388" stroke="#0e7490" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- E1 Block 3: Core Selection & Scorecard -->
+  <rect x="48" y="392" width="488" height="108" rx="8" fill="#faf8f3" stroke="#d5cfc0" stroke-width="1.2"/>
+  <rect x="48" y="392" width="5" height="108" rx="2" fill="#0f1419"/>
+  <text x="66" y="414" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">③ 主要矛盾与利润池筛选 · a-share-industrial-chain-selection</text>
+  <text x="66" y="434" fill="#475569" font-size="12" class="t-sans">性能指标反推决定性材料工艺 · 全球垄断核验 → 国产替代 L1–L5 五级证据</text>
+  <text x="66" y="453" fill="#475569" font-size="12" class="t-sans">100 分 8 维评分卡 + 乘法一票否决 + Missing Winner Check 遗漏排查</text>
+  <rect x="66" y="465" width="452" height="24" rx="4" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1"/>
+  <text x="292" y="481" text-anchor="middle" fill="#0e7490" font-size="11" font-weight="700" class="t-mono">输出标准化 JSON 契约：board-schema · chain-state · catalyst</text>
+
+  <!-- CENTER BRIDGE ARROW -->
+  <line x1="556" y1="318" x2="620" y2="318" stroke="#b4832c" stroke-width="2.5" marker-end="url(#arrowGold)"/>
+  <rect x="560" y="276" width="56" height="32" rx="4" fill="#fef3c7" stroke="#b4832c" stroke-width="1"/>
+  <text x="588" y="290" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700" class="t-mono">JSON</text>
+  <text x="588" y="302" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700" class="t-sans">契约交接</text>
+
+  <!-- ENGINE II: RIGHT PANEL (OPEN OBSERVATION ARCHITECTURE) -->
+  <rect x="628" y="116" width="544" height="404" rx="10" fill="#ffffff" stroke="#b4832c" stroke-width="1.8"/>
+  <rect x="628" y="116" width="544" height="44" rx="10" fill="#1e293b"/>
+  <rect x="628" y="148" width="544" height="12" fill="#1e293b"/>
+  <text x="648" y="143" fill="#ffffff" font-size="15" font-weight="700" class="t-sans">第二引擎 · 实时行情监控与客观观察层（公开架构）</text>
+  <text x="1152" y="143" text-anchor="end" fill="#e0b35e" font-size="11" font-weight="700" class="t-mono">ENGINE II · ARCHITECTURE</text>
+
+  <!-- E2 Block 1: Dual-Speed Bus -->
+  <rect x="648" y="176" width="504" height="86" rx="8" fill="#faf8f3" stroke="#d5cfc0" stroke-width="1.2"/>
+  <rect x="648" y="176" width="5" height="86" rx="2" fill="#0e7490"/>
+  <text x="666" y="198" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">① 零磁盘堆积双速内存实时总线（Real-Time Market Pulse Bus）</text>
+  <text x="666" y="218" fill="#475569" font-size="12" class="t-sans">焦点池 2s 极速流 + 全市场 5,500+ 标的 15s 脉冲 · 后台降频 60s · 休市 0 CPU</text>
+  <text x="666" y="238" fill="#0e7490" font-size="11.5" font-weight="600" class="t-mono">除权前复权双保险对齐 · 1m–月K 九周期有界内存 LRU 尾帧动态缝合</text>
+
+  <!-- E2 Block 2: Three-Layer Observation -->
+  <rect x="648" y="276" width="504" height="118" rx="8" fill="#faf8f3" stroke="#d5cfc0" stroke-width="1.2"/>
+  <rect x="648" y="276" width="5" height="118" rx="2" fill="#b4832c"/>
+  <text x="666" y="298" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">② 三层客观市场观察框架（公开“观察什么”，不含私有公式）</text>
+
+  <rect x="666" y="310" width="150" height="72" rx="6" fill="#ffffff" stroke="#e2ddd2"/>
+  <text x="676" y="329" fill="#0f1419" font-size="12" font-weight="700" class="t-sans">宏观七大阵营</text>
+  <text x="676" y="347" fill="#525d69" font-size="11" class="t-sans">资金份额迁移</text>
+  <text x="676" y="363" fill="#525d69" font-size="11" class="t-sans">成交加权强弱宽度</text>
+
+  <rect x="826" y="310" width="150" height="72" rx="6" fill="#ffffff" stroke="#e2ddd2"/>
+  <text x="836" y="329" fill="#0f1419" font-size="12" font-weight="700" class="t-sans">链内子环节传棒</text>
+  <text x="836" y="347" fill="#525d69" font-size="11" class="t-sans">先锋分歧→主攻区</text>
+  <text x="836" y="363" fill="#525d69" font-size="11" class="t-sans">→上游低位蓄势区</text>
+
+  <rect x="986" y="310" width="150" height="72" rx="6" fill="#ffffff" stroke="#e2ddd2"/>
+  <text x="996" y="329" fill="#0f1419" font-size="12" font-weight="700" class="t-sans">个股客观档案</text>
+  <text x="996" y="347" fill="#525d69" font-size="11" class="t-sans">L1–L5 + 公告催化</text>
+  <text x="996" y="363" fill="#525d69" font-size="11" class="t-sans">流动性与红队排雷</text>
+
+  <!-- E2 Block 3: Time-Aware Spatial Workspace -->
+  <rect x="648" y="408" width="504" height="92" rx="8" fill="#faf8f3" stroke="#d5cfc0" stroke-width="1.2"/>
+  <rect x="648" y="408" width="5" height="92" rx="2" fill="#0f1419"/>
+  <text x="666" y="430" fill="#0f1419" font-size="13.5" font-weight="700" class="t-sans">③ 时间感知四态空间工作站（Time-Aware Spatial Workflow）</text>
+  <text x="666" y="452" fill="#475569" font-size="11.5" class="t-sans">☀️ 晨报（06:00–09:15）→ ⚡ 盘中静默 HUD → 🌙 盘后 3 分钟复盘 → 🧬 深度投研</text>
+  <text x="666" y="476" fill="#64748b" font-size="11.5" class="t-mono">A/B 双轨反查：市场异动仅触发基本面反向工程，不直接等同买入信号</text>
+
+  <!-- BOTTOM PRIVATE KERNEL ISOLATION CHAMBER -->
+  <line x1="900" y1="520" x2="900" y2="544" stroke="#b4832c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowGold)"/>
+  <rect x="28" y="548" width="1144" height="86" rx="10" fill="#0f1419" stroke="#e0b35e" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <rect x="46" y="566" width="166" height="50" rx="6" fill="rgba(224,179,94,0.14)" stroke="#e0b35e" stroke-width="1"/>
+  <text x="129" y="587" text-anchor="middle" fill="#e0b35e" font-size="12" font-weight="800" class="t-mono">BYOS PROTOCOL</text>
+  <text x="129" y="605" text-anchor="middle" fill="#f8fafc" font-size="11" class="t-sans">SignalPlugin 物理隔离槽</text>
+
+  <text x="234" y="584" fill="#ffffff" font-size="14.5" font-weight="700" class="t-sans">🔒 私有分析与交易决策内核（Private Signal &amp; Decision Kernel · 保留于本机，不对外公开）</text>
+  <text x="234" y="606" fill="#cbd5e1" font-size="12" class="t-sans">涵盖：个人私有量化选股指标公式、择时仓位阀门参数、特定技术形态判定算法、组合级历史回测源码、个人实盘持仓与本机授权行情库。</text>
+  <text x="234" y="623" fill="#e0b35e" font-size="11" class="t-mono">公开仓库仅提供 interfaces/signal_plugin_protocol.py 标准接口契约，方便每位研究者接入自己的私有分析引擎。</text>
+</svg>

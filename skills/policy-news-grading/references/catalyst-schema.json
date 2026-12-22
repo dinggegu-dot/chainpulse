@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GradedCatalystPayload",
+  "description": "Strict S/A/B/N noise-filtering and P-F-B-O-E-C fulfillment contract for industrial catalysts.",
+  "type": "object",
+  "required": [
+    "catalyst_id",
+    "published_at",
+    "grade",
+    "source_authority",
+    "evidence_stage",
+    "title",
+    "summary",
+    "action_on_thesis"
+  ],
+  "properties": {
+    "catalyst_id": { "type": "string" },
+    "published_at": { "type": "string" },
+    "sector_id": { "type": "string" },
+    "node_id": { "type": ["string", "null"] },
+    "thesis_id": { "type": ["string", "null"] },
+    "grade": { "enum": ["S", "A", "B", "N"] },
+    "source_authority": {
+      "enum": [
+        "L1_REGULATORY",
+        "L2_IR_OR_SUPPLY_CHAIN",
+        "L3_INDUSTRY_DATA",
+        "L4_MEDIA"
+      ]
+    },
+    "evidence_stage": {
+      "enum": ["P", "F", "B", "O", "E", "C", "NONE"]
+    },
+    "title": { "type": "string" },
+    "source_name": { "type": "string" },
+    "source_url": { "type": "string" },
+    "summary": { "type": "string" },
+    "action_on_thesis": {
+      "enum": ["strengthen", "revise", "falsify", "new_lead", "noise"]
+    },
+    "expectation_gap": { "type": "string" },
+    "entities": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

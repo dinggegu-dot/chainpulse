@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IndustrialChainBoardPayload",
+  "description": "Structured payload bridging industrial chain research to downstream observation workbenches.",
+  "type": "object",
+  "required": [
+    "sector_id",
+    "sector_name",
+    "asof",
+    "main_contradictions",
+    "chain_nodes",
+    "companies"
+  ],
+  "properties": {
+    "sector_id": {
+      "type": "string"
+    },
+    "sector_name": {
+      "type": "string"
+    },
+    "archetype": {
+      "type": "string",
+      "enum": [
+        "tech_hardware",
+        "agri_cycle",
+        "brand_global",
+        "dividend_defensive",
+        "pharma_bio",
+        "resource_infra"
+      ]
+    },
+    "asof": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "main_contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "priority",
+          "constraint",
+          "shift_condition",
+          "leading_indicator"
+        ],
+        "properties": {
+          "title": { "type": "string" },
+          "priority": { "enum": ["primary", "secondary"] },
+          "constraint": { "type": "string" },
+          "shift_condition": { "type": "string" },
+          "leading_indicator": { "type": "string" }
+        }
+      }
+    },
+    "chain_nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "layer",
+          "name",
+          "bottleneck",
+          "stage",
+          "profit_retention"
+        ],
+        "properties": {
+          "node_id": { "type": "string" },
+          "parent_node_id": { "type": ["string", "null"] },
+          "node_depth": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "layer": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "layer_name": { "type": "string" },
+          "name": { "type": "string" },
+          "bottleneck": { "type": "string" },
+          "localization_rate": { "type": "string" },
+          "stage": {
+            "enum": ["L1", "L2", "L3", "L4", "L5", "L1-L2", "L2-L3", "L3-L4", "L4-L5"]
+          },
+          "profit_retention": { "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "name",
+          "node_id",
+          "product",
+          "evidence_level",
+          "tier",
+          "falsification"
+        ],
+        "properties": {
+          "entity_id": { "type": "string" },
+          "name": { "type": "string" },
+          "node_id": { "type": "string" },
+          "product": { "type": "string" },
+          "evidence_level": {
+            "enum": ["L1", "L2", "L3", "L4", "L5", "L1-L2", "L2-L3", "L3-L4", "L4-L5"]
+          },
+          "evidence_summary": { "type": "string" },
+          "evidence_date": { "type": "string" },
+          "tier": { "enum": ["A", "B", "C", "D"] },
+          "score_total": { "type": ["number", "null"] },
+          "falsification": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LivingThesisAndPoolSchema",
+  "description": "Versioned living thesis state machine and dual-track A/B pool contract for tracking industrial evolution.",
+  "type": "object",
+  "required": [
+    "thesis_id",
+    "sector_id",
+    "node_id",
+    "title",
+    "status",
+    "premise",
+    "watch_triggers",
+    "falsification"
+  ],
+  "properties": {
+    "thesis_id": { "type": "string" },
+    "sector_id": { "type": "string" },
+    "archetype": {
+      "type": "string",
+      "enum": [
+        "tech_hardware",
+        "agri_cycle",
+        "brand_global",
+        "dividend_defensive",
+        "pharma_bio",
+        "resource_infra"
+      ]
+    },
+    "node_id": { "type": "string" },
+    "title": { "type": "string" },
+    "status": {
+      "enum": [
+        "proposed",
+        "strengthened",
+        "revised",
+        "contested",
+        "invalidated"
+      ]
+    },
+    "premise": { "type": "string" },
+    "revision_note": { "type": "string" },
+    "watch_triggers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "falsification": { "type": "string" },
+    "mapped_entities": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "pool_entries": {
+      "type": "array",
+      "description": "Dual-track observation entries separating Track A (frozen verified core) from Track B (reverse-engineering radar).",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "track", "reverse_engineering_status"],
+        "properties": {
+          "entity_id": { "type": "string" },
+          "track": { "enum": ["A", "B"] },
+          "evidence_level": {
+            "enum": ["L1", "L2", "L3", "L4", "L5", "L1-L2", "L2-L3", "L3-L4", "L4-L5"]
+          },
+          "reverse_engineering_status": {
+            "enum": ["verified_core", "pending_audit", "promoted_to_A", "archived_noise"]
+          },
+          "audit_note": { "type": "string" }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

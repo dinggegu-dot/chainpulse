@@ -1,0 +1,116 @@
+{
+  "sector_id": "aidc_grid_power",
+  "sector_name": "AIDC 电力基础设施与特高压电网（公开拓扑样板）",
+  "archetype": "resource_infra",
+  "asof": "2026-12-22",
+  "disclaimer": "Purely educational industrial structure showcase based on public domain engineering knowledge. Not investment advice.",
+  "main_contradictions": [
+    {
+      "title": "AI 算力爆发引发的全球电网扩容刚需 vs 变压器/核心元器件漫长扩产周期",
+      "priority": "primary",
+      "constraint": "算力竞赛的尽头是电力与并网速度。欧美老旧电网改造叠加 AI 数据中心新建，主变压器交付周期拉长至 2–3 年，而高磁感取向硅钢与高压分接开关供给弹性极低。",
+      "shift_condition": "当全球变压器扩产产能集中释放、或数据中心直连电源方案普及后，利润焦点从传统一次设备逐步向 AIDC 直流固态配电与构网型储能迁移。",
+      "leading_indicator": "海外电力设备出口增速与订单排期、特高压核准开工线路数、AIDC 800V 直流架构渗透率"
+    }
+  ],
+  "chain_nodes": [
+    {
+      "node_id": "gp_l1_uhv",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 3,
+      "layer_name": "主干输电骨架",
+      "name": "特高压柔性直流输电系统",
+      "bottleneck": "跨区域绿电远距离外送与电网稳定性支撑",
+      "localization_rate": "国内全链条技术全球领先，高集中度寡头格局",
+      "stage": "L5",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "gp_l2_valve",
+      "parent_node_id": "gp_l1_uhv",
+      "node_depth": 2,
+      "layer": 2,
+      "layer_name": "细分核心卡点",
+      "name": "柔直换流阀、直流控保系统与高压功率半导体",
+      "bottleneck": "大功率高压 IGBT 长期可靠性与毫秒级故障保护算法",
+      "localization_rate": "控保与换流阀壁垒极高、竞争格局极度集中",
+      "stage": "L5",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "gp_l1_transformer",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 2,
+      "layer_name": "全球紧缺一次装备",
+      "name": "主网变压器与海外电网出海",
+      "bottleneck": "全球电网老化叠加新能源与 AIDC 负荷冲击，海外认证准入壁垒高",
+      "localization_rate": "具备海外认证与产能布局的国内龙头享有显著量价红利",
+      "stage": "L5",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "gp_l2_tap_changer",
+      "parent_node_id": "gp_l1_transformer",
+      "node_depth": 2,
+      "layer": 2,
+      "layer_name": "细分核心卡点",
+      "name": "特高压有载分接开关与高压套管",
+      "bottleneck": "带负载切档的机械与电弧熄灭可靠性，失效即导致整台主变停运",
+      "localization_rate": "海外双寡头格局极稳固，国内在超高压/特高压级实现 0→1 突破",
+      "stage": "L4-L5",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "gp_l2_core_assembly",
+      "parent_node_id": "gp_l1_transformer",
+      "node_depth": 2,
+      "layer": 2,
+      "layer_name": "细分核心卡点",
+      "name": "高能效低损耗变压器铁芯与绕组总成",
+      "bottleneck": "满足海外严苛能效标准与低噪声要求，叠片工艺与绝缘可靠性直接决定运行寿命",
+      "localization_rate": "国内高端主变制造具备全球交付竞争力，向上游强依赖高等级硅钢",
+      "stage": "L5",
+      "profit_retention": "medium"
+    },
+    {
+      "node_id": "gp_l3_silicon_steel",
+      "parent_node_id": "gp_l2_core_assembly",
+      "node_depth": 3,
+      "layer": 1,
+      "layer_name": "一级上游核心基材",
+      "name": "高磁感取向硅钢（HiB 级）与特种绝缘纸",
+      "bottleneck": "决定变压器空载铁损与能效等级，冶炼冷轧与高温退火工艺门槛极高",
+      "localization_rate": "高等级产能高度集中，供给刚性强",
+      "stage": "L5",
+      "profit_retention": "medium"
+    },
+    {
+      "node_id": "gp_l1_aidc_power",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 4,
+      "layer_name": "AI 数据中心末端配电革命",
+      "name": "AIDC 高压直流（HVDC）/ 固态变压器（SST）与备用电源",
+      "bottleneck": "AI 推理/训练引发毫秒级阶跃功率波动，要求更高供电效率、更小占地与极速备电响应",
+      "localization_rate": "架构从传统 UPS 向 HVDC / SST 升级，处于价值量跃迁期",
+      "stage": "L3-L4",
+      "profit_retention": "high"
+    }
+  ],
+  "companies": [
+    {
+      "entity_id": "EXAMPLE-GP-01",
+      "name": "示范角色 · 特高压分接开关高壁垒部件代表（匿名示例）",
+      "node_id": "gp_l2_tap_changer",
+      "product": "超高压/特高压有载分接开关",
+      "evidence_level": "L4-L5",
+      "evidence_summary": "示例口径：单台变压器成本占比不高，但直接决定设备运行可靠性与电网准入，呈现极高利润留存度。",
+      "evidence_date": "2026-12-22",
+      "tier": "A",
+      "score_total": 86,
+      "falsification": "若全球电网资本开支增速显著回落或海外贸易壁垒导致出口交付受阻则景气假设修正。"
+    }
+  ]
+}

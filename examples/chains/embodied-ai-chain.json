@@ -1,0 +1,183 @@
+{
+  "sector_id": "embodied_ai",
+  "sector_name": "具身智能 · 物理 AI 产业链（公开拓扑样板）",
+  "archetype": "tech_hardware",
+  "asof": "2026-12-22",
+  "disclaimer": "Purely educational industrial structure showcase based on public domain engineering knowledge. Not investment advice.",
+  "main_contradictions": [
+    {
+      "title": "高精度长寿命执行器成本与量产良率矛盾",
+      "priority": "primary",
+      "constraint": "人形机器人走向工业与通用场景的最大硬件约束，在于线性/旋转关节与灵巧手既要满足高负载与微米级重复定位精度，又必须把单机 BOM 成本压降至商业可回收区间。",
+      "shift_condition": "当行星滚柱丝杠、灵巧手微传动与六维力传感器实现规模化自动化磨削与标定降本后，主要矛盾将从硬件BOM降本转向真机数据闭环与泛化操作能力。",
+      "leading_indicator": "头部本体厂年度量产交付台数、丝杠内螺纹磨床国产交付进度、灵巧手单手 BOM 降幅"
+    },
+    {
+      "title": "灵巧手自由度提升与微型化空间/散热约束",
+      "priority": "secondary",
+      "constraint": "手部多自由度精细操作需要极小体积内集成驱动、传动、腱绳与触觉感知阵列，可靠性和疲劳寿命仍是工程难点。",
+      "shift_condition": "高耐疲劳特种聚合物腱绳与大面积柔性电子皮肤通过工业耐久测试并进入定型量产。",
+      "leading_indicator": "灵巧手寿命测试循环次数、电子皮肤单手覆盖面积与成本"
+    }
+  ],
+  "chain_nodes": [
+    {
+      "node_id": "ea_l1_actuation",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 2,
+      "layer_name": "核心执行与传动系统",
+      "name": "躯干与四肢高精度关节执行器",
+      "bottleneck": "高推重比、抗冲击与规模化降本的工程平衡",
+      "localization_rate": "旋转减速器国产化较快，高端线性丝杠与精密设备仍处突破期",
+      "stage": "L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ea_l2_screw",
+      "parent_node_id": "ea_l1_actuation",
+      "node_depth": 2,
+      "layer": 2,
+      "layer_name": "细分核心卡点",
+      "name": "行星滚柱丝杠（线性关节核心）",
+      "bottleneck": "螺母内螺纹微米级加工精度、热处理一致性与单根加工节拍",
+      "localization_rate": "高端产品海外仍占主导，国内处于 L3-L4 送样验证向小批量跨越阶段",
+      "stage": "L3-L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ea_l3_grinder",
+      "parent_node_id": "ea_l2_screw",
+      "node_depth": 3,
+      "layer": 1,
+      "layer_name": "一级上游加工母机",
+      "name": "高精度内螺纹磨床与旋风铣设备",
+      "bottleneck": "海外顶级磨床交期长、单价高，直接决定丝杠产能扩张速度与单位折旧成本",
+      "localization_rate": "国产高端替代处于加速验证期",
+      "stage": "L3-L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ea_l4_bearing_steel",
+      "parent_node_id": "ea_l3_grinder",
+      "node_depth": 4,
+      "layer": 1,
+      "layer_name": "二级上游特种材料",
+      "name": "高纯净度特种轴承钢与超硬砂轮耗材",
+      "bottleneck": "材料冶金纯净度与金相均匀性决定高负载丝杠的接触疲劳寿命",
+      "localization_rate": "特钢国产突破稳步推进，高端精密磨具耗材壁垒较高",
+      "stage": "L4",
+      "profit_retention": "medium"
+    },
+    {
+      "node_id": "ea_l1_hand",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 3,
+      "layer_name": "末端灵巧操作与感知",
+      "name": "多自由度灵巧手总成",
+      "bottleneck": "在极小体积内兼顾抓取力、响应速度、力触觉反馈与可靠性",
+      "localization_rate": "路线尚未完全收敛（连杆/腱绳/直驱并存），迭代极快",
+      "stage": "L3-L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ea_l2_micro_drive",
+      "parent_node_id": "ea_l1_hand",
+      "node_depth": 2,
+      "layer": 3,
+      "layer_name": "细分核心卡点",
+      "name": "灵巧手微传动（空心杯电机 / 微型行星齿轮箱 / 腱绳）",
+      "bottleneck": "极小口径绕线工艺、低噪声高扭矩密度与长周期弯折抗蠕变性能",
+      "localization_rate": "国内在空心杯与微型齿轮箱已切入头部验证与小批交付",
+      "stage": "L4",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ea_l2_tactile",
+      "parent_node_id": "ea_l1_hand",
+      "node_depth": 2,
+      "layer": 3,
+      "layer_name": "细分核心卡点",
+      "name": "电子皮肤与柔性触觉传感阵列",
+      "bottleneck": "多维力/滑移信号解耦、耐弯折漂移控制及与视觉-动作模型的实时融合",
+      "localization_rate": "新兴增量赛道，国内外几乎同一起跑线",
+      "stage": "L2-L3",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ea_l2_lightweight",
+      "parent_node_id": "ea_l1_actuation",
+      "node_depth": 2,
+      "layer": 2,
+      "layer_name": "细分核心卡点",
+      "name": "整机轻量化结构件与传动减重模块",
+      "bottleneck": "在不牺牲刚度与耐磨性的前提下压降关节自重、延长整机续航与动态响应",
+      "localization_rate": "工程塑料与镁铝合金替代方案处于工程定型期",
+      "stage": "L4",
+      "profit_retention": "medium"
+    },
+    {
+      "node_id": "ea_l3_peek",
+      "parent_node_id": "ea_l2_lightweight",
+      "node_depth": 3,
+      "layer": 1,
+      "layer_name": "一级上游轻量化材料",
+      "name": "PEEK 轻量化树脂与齿轮改性料",
+      "bottleneck": "兼顾高比强度、耐磨自润滑与轻量化减重，降低整机关节能耗",
+      "localization_rate": "国内已实现树脂聚合量产，向上游追至氟酮（DFBP）核心单体",
+      "stage": "L4-L5",
+      "profit_retention": "medium"
+    },
+    {
+      "node_id": "ea_l4_dfbp",
+      "parent_node_id": "ea_l3_peek",
+      "node_depth": 4,
+      "layer": 1,
+      "layer_name": "二级上游关键单体",
+      "name": "氟酮（DFBP）高纯化学单体",
+      "bottleneck": "作为合成 PEEK 的关键上游单体，高纯度工艺与环保审批构成供给壁垒",
+      "localization_rate": "国内具备全球竞争力，随下游 PEEK 渗透享受需求弹性",
+      "stage": "L5",
+      "profit_retention": "high"
+    },
+    {
+      "node_id": "ea_l1_sensing",
+      "parent_node_id": null,
+      "node_depth": 1,
+      "layer": 3,
+      "layer_name": "力控与物理感知",
+      "name": "六维力/力矩传感器（手腕与脚踝）",
+      "bottleneck": "高维度串扰解耦算法、微应变片贴片良率与六维联合标定效率",
+      "localization_rate": "标定自动化是当前国产降本 0→1 的核心卡点",
+      "stage": "L3",
+      "profit_retention": "high"
+    }
+  ],
+  "companies": [
+    {
+      "entity_id": "EXAMPLE-EA-01",
+      "name": "示范角色 · 精密线性传动与磨削工艺代表（匿名示例）",
+      "node_id": "ea_l2_screw",
+      "product": "行星滚柱丝杠与内螺纹磨削工艺闭环",
+      "evidence_level": "L3-L4",
+      "evidence_summary": "示例口径：用于说明如何标注特定部件的送样认证进展与设备瓶颈，不指向具体投资标的。",
+      "evidence_date": "2026-12-22",
+      "tier": "B",
+      "score_total": 82,
+      "falsification": "若主流本体厂转向低成本替代传动路线，或内螺纹加工良率连续两季无法达标则逻辑证伪。"
+    },
+    {
+      "entity_id": "EXAMPLE-EA-02",
+      "name": "示范角色 · 上游高纯单体隐形材料代表（匿名示例）",
+      "node_id": "ea_l4_dfbp",
+      "product": "高纯度 DFBP 关键单体（PEEK 上游）",
+      "evidence_level": "L5",
+      "evidence_summary": "示例口径：展示「向上游追两层」如何挖掘跨新能源/航空/具身多主线共振的隐形上游环节。",
+      "evidence_date": "2026-12-22",
+      "tier": "C",
+      "score_total": 79,
+      "falsification": "若行业新增单体产能集中释放导致加工费大幅下行则利润弹性证伪。"
+    }
+  ]
+}
