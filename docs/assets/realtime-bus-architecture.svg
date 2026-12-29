@@ -18,7 +18,7 @@
 
   <!-- Header -->
   <text x="36" y="46" fill="#0f1419" font-size="20" font-weight="800" class="t-sans">零堆积双速实时行情总线与时间感知工作流（Engine II · Engineering Architecture）</text>
-  <text x="36" y="68" fill="#525d69" font-size="12.5" class="t-sans">完成产业链梳理后，用轻量纯内存总线连接全市场脉搏，按交易时段自动切换界面信息密度</text>
+  <text x="36" y="68" fill="#525d69" font-size="12.5" class="t-sans">设计示意 · 采样间隔与工作时段仅为示例，浏览器用合成数据离线演示</text>
 
   <!-- Upper Section: Real-Time Bus -->
   <rect x="36" y="90" width="1128" height="214" rx="10" fill="#ffffff" stroke="#0f1419" stroke-width="1.4"/>
@@ -32,31 +32,31 @@
   <text x="84" y="184" fill="#ffffff" font-size="11.5" font-weight="700" class="t-sans">2s 极速流 · 焦点观察池 + 当前打开标的</text>
 
   <rect x="74" y="198" width="296" height="24" rx="4" fill="rgba(14,116,144,0.32)" stroke="#38bdf8" stroke-width="0.8"/>
-  <text x="84" y="214" fill="#ffffff" font-size="11.5" font-weight="700" class="t-sans">15s 全市场脉冲 · 5,500+ 标的阵营与链内广度</text>
+  <text x="84" y="214" fill="#ffffff" font-size="11.5" font-weight="700" class="t-sans">15s 全体刷新 · 样本分组与链内广度</text>
 
   <rect x="74" y="228" width="296" height="24" rx="4" fill="rgba(180,131,44,0.26)" stroke="#e0b35e" stroke-width="0.8"/>
-  <text x="84" y="244" fill="#fef3c7" font-size="11.5" class="t-sans">60s 护航档 · 页面隐藏 &gt;60s 自动降频节能</text>
+  <text x="84" y="244" fill="#fef3c7" font-size="11.5" class="t-sans">60s 后台档 · 仅刷新焦点样本</text>
 
   <rect x="74" y="258" width="296" height="20" rx="4" fill="rgba(148,163,184,0.18)"/>
-  <text x="84" y="272" fill="#cbd5e1" font-size="11" class="t-mono">0 CPU 休眠 · 午休 / 盘后 / 周末完全静止</text>
+  <text x="84" y="272" fill="#cbd5e1" font-size="11" class="t-mono">休市停止采样 · 保留最近一帧</text>
 
   <line x1="388" y1="208" x2="420" y2="208" stroke="#0e7490" stroke-width="2" marker-end="url(#arr3)"/>
 
   <!-- Bus Middle: Memory Slot + Alignment -->
   <rect x="424" y="134" width="346" height="150" rx="8" fill="#faf8f3" stroke="#0e7490" stroke-width="1.4"/>
-  <text x="442" y="158" fill="#0e7490" font-size="12" font-weight="700" class="t-mono">IN-MEMORY ENGINE (~4MB SINGLE SLOT)</text>
-  <text x="442" y="182" fill="#0f1419" font-size="12" font-weight="700" class="t-sans">• 零盘中落盘：原地覆盖内存槽，保护 SSD</text>
+  <text x="442" y="158" fill="#0e7490" font-size="12" font-weight="700" class="t-mono">IN-MEMORY ENGINE · LATEST FRAME</text>
+  <text x="442" y="182" fill="#0f1419" font-size="12" font-weight="700" class="t-sans">• 每个采样档只保留最新一帧</text>
   <text x="442" y="206" fill="#0f1419" font-size="12" font-weight="700" class="t-sans">• 双保险前复权：官方因子 + 昨收交叉校准</text>
   <text x="442" y="230" fill="#0f1419" font-size="12" font-weight="700" class="t-sans">• 九周期 LRU（≤64 条）：1m 至 月K 动态缝合</text>
   <text x="442" y="254" fill="#525d69" font-size="11.5" class="t-sans">盘中实心已成交额 + 虚线全天预估额双柱对比</text>
-  <text x="442" y="273" fill="#0e7490" font-size="11" font-weight="600" class="t-mono">只读 /api/live/pulse 响应 ~2ms · 盘后官报自动让位</text>
+  <text x="442" y="273" fill="#0e7490" font-size="11" font-weight="600" class="t-mono">只读消费最新帧 · 收盘后核对正式归档</text>
 
   <line x1="770" y1="208" x2="802" y2="208" stroke="#0e7490" stroke-width="2" marker-end="url(#arr3)"/>
 
   <!-- Bus Right: Consumers -->
   <rect x="806" y="134" width="338" height="150" rx="8" fill="#faf8f3" stroke="#b4832c" stroke-width="1.4"/>
   <text x="824" y="158" fill="#92400e" font-size="12" font-weight="700" class="t-mono">DOWNSTREAM OBSERVATION PANELS</text>
-  <text x="824" y="184" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">1. 七大宏观产业阵营资金流向</text>
+  <text x="824" y="184" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">1. 七组样本的参与度与成交份额</text>
   <text x="824" y="208" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">2. 四级产业链内子环节传棒时序带</text>
   <text x="824" y="232" fill="#0f1419" font-size="12.5" font-weight="700" class="t-sans">3. 单标的客观观察档案与公告/红队检查</text>
   <rect x="824" y="247" width="302" height="26" rx="4" fill="#0f1419"/>
@@ -72,7 +72,7 @@
   <text x="72" y="394" fill="#0f1419" font-size="13.5" font-weight="800" class="t-sans">01 · ☀️ 晨报锚定</text>
   <text x="298" y="394" text-anchor="end" fill="#b4832c" font-size="10.5" font-weight="700" class="t-mono">06:00–09:15</text>
   <text x="72" y="418" fill="#525d69" font-size="11.5" class="t-sans">• 昨晚新研报与 S/A 情报增量</text>
-  <text x="72" y="438" fill="#525d69" font-size="11.5" class="t-sans">• 跨阵营资金流与链内传棒变化</text>
+  <text x="72" y="438" fill="#525d69" font-size="11.5" class="t-sans">• 各组成交份额与链内证据变化</text>
   <text x="72" y="458" fill="#525d69" font-size="11.5" class="t-sans">• 当日高危公告与核验清单</text>
 
   <!-- Mode 2 -->
@@ -82,14 +82,14 @@
   <text x="576" y="394" text-anchor="end" fill="#0e7490" font-size="10.5" font-weight="700" class="t-mono">09:15–15:05</text>
   <text x="350" y="418" fill="#525d69" font-size="11.5" class="t-sans">• 极低干扰：只留焦点观测与实时图</text>
   <text x="350" y="438" fill="#525d69" font-size="11.5" class="t-sans">• 2s 极速流 + 15s 全市场广度脉搏</text>
-  <text x="350" y="458" fill="#525d69" font-size="11.5" class="t-sans">• 预估全天成交额防盘中假放量</text>
+  <text x="350" y="458" fill="#525d69" font-size="11.5" class="t-sans">• 区分已成交与估计成交</text>
 
   <!-- Mode 3 -->
   <rect x="612" y="368" width="256" height="108" rx="8" fill="#faf8f3" stroke="#d5cfc0"/>
   <rect x="612" y="368" width="256" height="4" rx="2" fill="#1e293b"/>
   <text x="628" y="394" fill="#0f1419" font-size="13.5" font-weight="800" class="t-sans">03 · 🌙 盘后三分钟复盘</text>
   <text x="854" y="394" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700" class="t-mono">15:05 后</text>
-  <text x="628" y="418" fill="#525d69" font-size="11.5" class="t-sans">• 18:45 官方复权数据自动接管</text>
+  <text x="628" y="418" fill="#525d69" font-size="11.5" class="t-sans">• 收盘数据就绪后再核对复权</text>
   <text x="628" y="438" fill="#525d69" font-size="11.5" class="t-sans">• 买前红队排雷与 B 轨异动反查</text>
   <text x="628" y="458" fill="#525d69" font-size="11.5" class="t-sans">• 锁定次日焦点观察剧本</text>
 
