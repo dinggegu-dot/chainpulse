@@ -97,10 +97,11 @@ def inspect(data, scene, day, window):
         group_stats = stats(sample)
         amount = group_stats["amount"]
         share = percent(amount, result["amount"]) if amount is not None else None
-        result["buckets"].append(dict(group_stats, id=group["id"], share=share))
+        protocol_share = share if result["reported"] == result["count"] else None
+        result["buckets"].append(dict(group_stats, id=group["id"], share=share, protocolShare=protocol_share))
         for row in sample:
             if "risk" in row:
-                row["state"] = observation(data, row, share)
+                row["state"] = observation(data, row, protocol_share)
     return result
 
 

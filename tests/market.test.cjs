@@ -44,7 +44,7 @@ test("全量行情、七组统计、成员贡献与 Python 分数复算一致，
       }
       if (row.state) {
         const group = actual.buckets.find(b => b.id === r.group);
-        compare(M.assessment(r.risk, r.daily, r.amount, group.share), row.state, row.id);
+        compare(M.assessment(r.risk, r.daily, r.amount, group.protocolShare), row.state, row.id);
         states++;
       }
     }
@@ -293,4 +293,20 @@ test("七组在市场、图谱与档案之间可往返，对照组不冒用其�
   assert.equal(route.read("#pulse?group=grid&entity=EXAMPLE-AC-01").entity, "EXAMPLE-GP-01");
   assert.equal(route.read("#boundary?group=grid&entity=EXAMPLE-AC-01").group, "compute");
   assert.equal(route.read("#chains?group=staples").node, null);
+});
+
+test("成交覆盖不足时区分已知份额与协议份额，硬风险仍优先", () => {
+  const f = M.frame("partial", 41, 1);
+  const row = f.rows.find(r => r.id === "EXAMPLE-EA-01");
+  const g = f.buckets.find(b => b.id === row.group);
+  assert.equal(g.reported, g.count);
+  assert.ok(g.share > 0);
+  assert.equal(g.protocolShare,null);
+  assert.equal(row.daily,0);
+  assert.equal(M.assessment(row.risk,row.daily,row.amount,g.protocolShare),"INSUFFICIENT_DATA");
+  assert.equal(M.assessment([false,true,false,false],0,0,g.protocolShare),"BLOCKED_BY_RISK");
+  const onlyAmount = market.coverageNote({...f,missing:0,valid:21,paired:19});
+  assert.doesNotMatch(onlyAmount,/基准|缺涨跌幅/);
+  assert.match(onlyAmount,/2 家缺当日成交额/);
+  assert.doesNotMatch(market.coverageNote({...f,reported:21}),/缺当日成交额/);
 });

@@ -79,18 +79,20 @@ window.ChainIntraday = (() => {
   const price=v=>finite(v)?num(v/100,2):"—";
   function practice(s,row){
     const parts=segments(row,s.day);
+    const prefs=s.intraday;
     const details=h("details","practice");
     const summary=h("summary","","日内量价拆分",tag("5 / 15 / 60 分钟","subtle"));
     const controls=h("div","period-controls"),screen=h("div","period-screen");
     const clock=h("span","");
     const slider=labelled(h("input",""),"演示日内已过分钟");
-    slider.type="range";slider.min="1";slider.max=String(count);slider.step="1";slider.value="29";
-    let period=15;
+    slider.type="range";slider.min="1";slider.max=String(count);slider.step="1";slider.value=String(prefs.elapsed);
+    let period=prefs.period;
     const latest=button("看完整日",()=>{slider.value=String(count);update();},"quiet");
     const stats=h("div","period-values");
     stats.setAttribute("role","status");
     function update(){
       const elapsed=Number(slider.value);
+      prefs.elapsed=elapsed;
       const bars=aggregate(parts,period,elapsed);
       const b=bars.at(-1);
       clock.textContent=day(s.day)+" · "+elapsed*5+" / 240 分";
@@ -102,7 +104,7 @@ window.ChainIntraday = (() => {
         h("span","period-amount","累计成交 "+price(bars.every(v=>finite(v.amount))?bars.reduce((sum,v)=>sum+v.amount,0):null)));
     }
     function pick(value){
-      period=value;
+      period=prefs.period=value;
       const buttons=choices("量价拆分周期",periods.map(n=>[n,n+" 分"]),period,next=>{
         pick(next);
         controls.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
@@ -114,7 +116,13 @@ window.ChainIntraday = (() => {
     details.append(summary,hint("用完整日值构造 48 个五分钟片段，参考价 100。拖动时间，只聚合已走过的片段。此处演示计算过程，不能用于回测。"),
       controls,stats,screen,h("div","period-step",slider,latest),
       hint("空心涨、实心跌，基准线为 100。下方实柱是已成交额，虚框按已过时间推算本柱总额。推算不计入累计成交。"));
-    details.ontoggle=()=>{if(details.open&&!screen.childElementCount)pick(period);};
+    details.open=prefs.open;
+    if(details.open)pick(period);
+    details.ontoggle=()=>{
+      if(!details.isConnected)return;
+      prefs.open=details.open;
+      if(prefs.open&&!screen.childElementCount)pick(period);
+    };
     return details;
   }
   return Object.freeze({segments,aggregate,practice});

@@ -121,8 +121,9 @@ window.ChainResearch = (() => {
 
   function risk(s,record,row){
     const flags=record.company.risk;
-    const groupShare=M.frame(s.scene,s.day,s.n).buckets.find(group=>group.id===row.group).share;
-    const state=M.assessment(flags,row.daily,row.amount,groupShare);
+    const frame=M.frame(s.scene,s.day,s.n);
+    const group=frame.buckets.find(group=>group.id===row.group);
+    const state=M.assessment(flags,row.daily,row.amount,group.protocolShare);
     const flagsText=flags.map((v,i)=>h("li","risk-line",C.risk[i],tag(v==null?"待核":v?"命中":"未命中",
       v==null?"warn":v?i<2?"stop":"warn":"subtle")));
     const message={
@@ -133,12 +134,16 @@ window.ChainResearch = (() => {
     const summary={entity_id:row.id,session:day(s.day),daily_return_pct:row.daily==null?null:Number(row.daily.toFixed(6)),
       window_days:s.n,window_return_pct:row.ret==null?null:Number(row.ret.toFixed(6)),turnover:row.amount,
       node_id:record.part.node_id,evidence:record.who.evidence_level,
-      group_share_pct:groupShare==null?null:Number(groupShare.toFixed(6)),flags,state,confidence:null};
+      known_group_share_pct:group.share==null?null:Number(group.share.toFixed(6)),
+      market_turnover_coverage:[frame.reported,frame.count],group_turnover_coverage:[group.reported,group.count],
+      macro_camp_share_pct:group.protocolShare==null?null:Number(group.protocolShare.toFixed(6)),flags,state,confidence:null};
     return h("div","risk",
       heading("客观风险核对",tag(day(s.day)+" · 合成示例","sample")),
       h("ul","risks",flagsText),hint("前两项是硬约束，解禁、减持为核查提示。未知项不视作通过。"),
       h("div","daily-check","当日涨跌 ",rate(row.daily)," · 当日成交 "+num(row.amount,0)),
       hint("协议按当日数据核对，切换图中区间不改变当日风险状态。"),
+      group.protocolShare==null?hint("成交覆盖 "+frame.reported+" / "+frame.count+
+        "，无法核对全样本成交份额，协议保留空值。"):null,
       h("div","decision "+state,h("div","overline","BYOS · 参考状态"),h("code","",state),h("p","",message[state])),
       h("details","compact-details",h("summary","","查看本次演示字段"),
         hint("以下是页面读数与状态摘要。完整 Python 输入还要校验时区、节点和价格口径。"),
@@ -164,7 +169,7 @@ window.ChainResearch = (() => {
     const fact=h("div","dossier-title",h("div","",path,h("h2","",who.product)),tag(who.evidence_level+" · "+evidence(who.evidence_level)));
     const states=h("ul","states",Object.entries(C.statuses).map(([id,text])=>h("li",idea.status===id?"current":"",text)));
     const events=trail.map(e=>h("article","event",h("div","event-title",
-      h("time","",e.published_at.slice(0,10)),tag(C.statuses[e.reviewed_status]),h("b","",e.title)),
+      h("time","",e.published_day),tag(C.statuses[e.reviewed_status]),h("b","",e.title)),
       hint(e.source_name+" · "+C.authority[e.source_authority]+" · "+e.grade+" 级事件"),
       h("p","",e.summary),h("div","steps",C.steps.map(([code,name])=>
         h("span",e.evidence_stage===code?"current":"",code+" "+name))),

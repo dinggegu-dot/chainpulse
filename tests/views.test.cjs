@@ -28,12 +28,13 @@ class Element {
 }
 global.document = {createElement: tag => new Element(tag), createElementNS: (_,tag) => new Element(tag)};
 global.window = {};
-for (const name of ["fixtures","data","model","route","ui","chart","intraday","market","research"]) {
+global.Option = class extends Element { constructor(text,value) { super("option");this.value=value;this.append(text); } };
+for (const name of ["fixtures","data","model","route","ui","chart","intraday","market","research","lab"]) {
   require("../docs/showcase/" + name + ".js");
 }
 const {ChainRoute: route, ChainResearch: research, ChainModel: M, ChainMarket: market} = window;
 const api = {change() {}, go() {}};
-const state = chosen => ({...route.defaults, ...chosen, query:"", folded:new Set()});
+const state = chosen => ({...route.defaults, ...chosen, query:"", folded:new Set(), intraday:{open:false,period:15,elapsed:29}});
 
 test("每个市场分组都能构造图谱和档案，四个对照组不能渲染无关公司", () => {
   const groups = M.groups;
@@ -69,7 +70,7 @@ test("逐节点核对档案状态、未映射提示和日期", () => {
           const record = M.research(s.entity);
           assert.ok(text.includes(record.who.product));
           for (const event of record.trail) {
-            assert.ok(text.includes(event.title) && text.includes(event.published_at.slice(0,10)));
+            assert.ok(text.includes(event.title) && text.includes(event.published_day));
           }
           const codes = [...panel.walk()].filter(n => n.tag === "code");
           assert.equal(codes.length,1);
@@ -95,4 +96,42 @@ test("早期和缺数截面均可构造，完整数据才提供基准拆解", ()
       }
     }
   }
+});
+
+test("切换角色保留展开状态、聚合周期与演示时刻，重新计算当前角色", () => {
+  const s = state(route.defaults);
+  s.intraday = {open:true,period:60,elapsed:48};
+  const own = research.dossier(s, api).text;
+  assert.match(own,/累计成交 250.00/);
+  assert.match(own,/末柱成交 75.34/);
+  const other = research.dossier({...s,...route.selectGroup("grid")}, api).text;
+  assert.doesNotMatch(other,/累计成交 250.00/);
+  assert.deepEqual(s.intraday,{open:true,period:60,elapsed:48});
+});
+
+test("所有示范角色、三个 Skill 及字段文档的动态链接对应当前仓库文件", () => {
+  const {statSync} = require("node:fs");
+  const path = require("node:path");
+  const root = path.resolve(__dirname,"..");
+  const library = window.ChainLab.view({...state(route.defaults),tool:"library",archetype:0},api);
+  const preset = window.ChainCopy.examples[1];
+  const card = window.ChainLab.view({...state(route.defaults), tool:"score", preset:1,
+    points:preset[1].slice(), checks:preset[2].slice()},api);
+  const views = [library, card, ...M.roles.map(r => research.dossier(state(route.selectRole(r.entity_id)),api))];
+  const urls = new Set();
+  for (const view of views) {
+    for (const node of view.walk()) if (node.tag === "a") {
+      assert.equal(node.rel, "noopener noreferrer");
+      const url = new URL(node.href);
+      assert.equal(url.origin,"https://github.com");
+      const match = url.pathname.match(/^\/dinggegu-dot\/chainpulse\/(blob|tree)\/main\/(.+)$/);
+      assert.ok(match);
+      const file = path.resolve(root,decodeURIComponent(match[2]));
+      assert.ok(file.startsWith(root + path.sep));
+      const stat = statSync(file);
+      assert.ok(match[1] === "tree" ? stat.isDirectory() : stat.isFile());
+      urls.add(node.href);
+    }
+  }
+  assert.equal(urls.size,9);
 });

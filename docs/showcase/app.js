@@ -12,7 +12,8 @@
     ...route.defaults,
     query:"",folded:new Set(),tool:"score",archetype:0,preset:1,
     points:current[1].slice(),checks:current[2].slice(),
-    bus:{mode:"normal",t:0,focus:null,market:null,running:false}
+    bus:{mode:"normal",t:0,focus:null,market:null,running:false},
+    intraday:{open:false,period:15,elapsed:29}
   };
   const views={pulse:window.ChainMarket.view,chains:window.ChainResearch.mapPage,
     boundary:window.ChainResearch.dossier,skills:window.ChainLab.view};

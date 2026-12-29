@@ -33,13 +33,29 @@ def _nonempty(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def _timestamp(value: str) -> bool:
-    if not isinstance(value, str) or not re.fullmatch(
-        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])", value
-    ):
-        return False
+def parse_timestamp(value: str) -> datetime:
+    """Require an offset and normalize fractional seconds for Python 3.9 through 3.12."""
+    if not isinstance(value, str):
+        raise ValueError("expected an ISO timestamp with offset")
+    found = re.fullmatch(
+        r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(?:\.([0-9]{1,6}))?"
+        r"(Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])", value
+    )
+    if not found:
+        raise ValueError("expected an ISO timestamp with offset")
+    stamp, fraction, offset = found.groups()
+    if fraction:
+        stamp += "." + fraction.ljust(6, "0")
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo is not None
+        return datetime.fromisoformat(stamp + offset.replace("Z", "+00:00"))
+    except ValueError:
+        raise ValueError("invalid date or time") from None
+
+
+def _timestamp(value: str) -> bool:
+    try:
+        parse_timestamp(value)
+        return True
     except ValueError:
         return False
 

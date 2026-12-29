@@ -120,3 +120,18 @@ class ExampleTests(unittest.TestCase):
                 market = deepcopy(self.data["market"])
                 change(market)
                 check_market(market, roles, self.data["chains"])
+
+    def test_duplicate_sample_roles_on_one_node_are_rejected(self):
+        data = deepcopy(self.data)
+        board = data["chains"][0]
+        board["companies"].append(dict(board["companies"][0], entity_id="EXAMPLE-ANOTHER"))
+        with self.assertRaisesRegex(ContractError, "distinct nodes"):
+            check_research(data["chains"], data["theses"], data["events"])
+
+    def test_display_dates_use_the_same_timezone_as_validation(self):
+        from unittest.mock import patch
+        data = deepcopy(self.data)
+        data["events"][1]["published_at"] = "2026-12-23T01:00:00.12345+12:00"
+        check_research(data["chains"], data["theses"], data["events"])
+        with patch("scripts.build_showcase.load_examples", return_value=data):
+            self.assertEqual(payload()["events"][1]["published_day"], "2026-12-22")

@@ -73,3 +73,16 @@ class ProtocolTests(unittest.TestCase):
             row = replace(self.row, custom_features={"local_name": value})
             self.check(row, "REDACTED" if value == 5 else "INSUFFICIENT_DATA")
             self.assertNotIn("local_name", repr(self.plugin.evaluate(row)))
+
+    def test_fractional_seconds_match_across_supported_runtimes(self):
+        from interfaces.signal_plugin_protocol import parse_timestamp
+        from scripts.contracts import local_event_time
+        for digits in range(1, 7):
+            fraction = "123456"[:digits]
+            stamp = "2026-12-23T01:00:00." + fraction + "+12:00"
+            self.assertEqual(parse_timestamp(stamp).microsecond, int(fraction.ljust(6, "0")))
+            self.assertEqual(local_event_time(stamp).date().isoformat(), "2026-12-22")
+            self.check(replace(self.row, pulse=replace(self.row.pulse, asof_ts=stamp)), "REDACTED")
+        for raw in ("2026-12-22T10:00:00.1234567Z", "2026-12-22T10:00:00.Z", "2026-12-22T10:00:00+24:00"):
+            with self.assertRaises(ValueError):
+                parse_timestamp(raw)

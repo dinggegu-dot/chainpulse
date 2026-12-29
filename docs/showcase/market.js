@@ -32,7 +32,7 @@ window.ChainMarket = (() => {
       h("div","counts",h("span","positive","涨 ",h("b","",count(f.up))),h("span","","平 ",h("b","",count(f.flat))),
         h("span","negative","跌 ",h("b","",count(f.down))),f.missing?tag("缺 "+f.missing,"warn"):null),
       h("div","pair",h("span","","上涨家数占比"),h("b","",pct(f.pairedBreadth,2))),
-      h("div","pair",h("span","","上涨样本成交占比"),h("b","",pct(f.amountBreadth,2))),
+      h("div","pair",h("span","","上涨样本当日成交占比"),h("b","",pct(f.amountBreadth,2))),
       h("div","analysis",h("b","",f.paired+" / "+f.count+" 家可同时比较"),hint(note)));
   }
   function observations(s,f,change){
@@ -95,7 +95,8 @@ window.ChainMarket = (() => {
       note=h("div","evidence-link",h("h3","","市场对照组"),hint("本组没有绑定企业样板，价格不能补足产业化证据。"),
         button(["选择其他产业图谱",icon("arrow")],()=>go("chains"),"accent-link","explore"));
     }
-    const panel=h("aside","group-detail",header,list,hint("成交按示意单位列示。带箭头的成员可打开档案。"),note);
+    const panel=h("aside","group-detail",header,list,hint("当日成交覆盖 "+g.reported+" / "+g.count+
+      "，按示意单位列示。带箭头的成员可打开档案。"),note);
     panel.id="focus-group";panel.tabIndex=-1;
     return panel;
   }
@@ -123,7 +124,8 @@ window.ChainMarket = (() => {
     });
     return h("section","surface comparison",
       heading(title,tag(day(s.day)+" · 合成行情","sample")),
-      hint("全组占当日已知成交额的 "+pct(group.share,2)+"，"+hintText+"。"),head,list,
+      hint("组内成交覆盖 "+group.reported+" / "+group.count+" 家。"+
+        (finite(group.share)?"本组占当日已知成交额的 "+pct(group.share,2)+"，":"本组成交份额暂缺，")+hintText+"。"),head,list,
       hint(group.chain?"点击样本定位产品，点击事件查证据。层级表示产业树位置，涨跌不能证明订单沿链传递。事件按产业样板日展示。":
         "本组仅用于市场对照。组内成交按金额已知的样本计算。"));
   }
@@ -153,14 +155,21 @@ window.ChainMarket = (() => {
         labelled(h("table","impact",h("thead","",head),h("tbody","",body),h("tfoot","",total)),"模拟基准各成分贡献")));
     return detail;
   }
+  function coverageNote(f){
+    const gaps=[];
+    if(f.missing&&f.day>=f.n)gaps.push(f.missing+" 家缺涨跌幅，模拟基准留空。");
+    if(f.reported<f.count)gaps.push((f.count-f.reported)+" 家缺当日成交额，分组份额仅用已知金额。");
+    if(gaps.length&&f.day>=f.n)gaps.push("参与度只用同一批 "+f.paired+" 家。");
+    return gaps.join("");
+  }
   function view(s,{change,go}){
     const f=M.frame(s.scene,s.day,s.n);
     const intro=scope("市场观察","合成行情 · 21 家",headline(f),sceneControls(s,change));
     const lead=h("section","surface overview",plot(s,change),participation(s,f),breakdown(f,go));
-    const message=f.paired<f.count&&s.day>=s.n?h("div","notice",icon("info"),
-      `${f.missing} 家缺涨跌幅，${f.count-f.reported} 家缺成交额。固定权重基准不补值，参与度只用同一批 ${f.paired} 家。`):null;
+    const note=coverageNote(f);
+    const message=note?h("div","notice",icon("info"),note):null;
     const deep=h("div","surface market-depth",observations(s,f,change),groupPanel(s,f,go));
     return h("div","view",intro,lead,message,deep,compare(s,go));
   }
-  return {view,headline};
+  return {view,headline,coverageNote};
 })();

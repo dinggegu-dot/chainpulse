@@ -11,7 +11,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.contracts import ROOT, load_examples
+from scripts.contracts import ROOT, load_examples, local_event_time
 from scripts.overview import render
 
 OUTPUT = ROOT / "docs/showcase/fixtures.js"
@@ -55,6 +55,8 @@ def series(market, scene):
 
 def payload():
     data = load_examples()
+    for event in data["events"]:
+        event["published_day"] = local_event_time(event["published_at"]).date().isoformat()
     market = data["market"]
     market["scenes"] = [series(market, scene) for scene in market["scenes"]]
     return data

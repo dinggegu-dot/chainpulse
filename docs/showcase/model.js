@@ -68,7 +68,8 @@ window.ChainModel = (() => {
       buckets:groups.map(g=>{
         const sample=rows.filter(r=>r.group===g.id);
         const metric=summary(sample);
-        return {...g,...metric,rows:sample,share:share(metric.amount,stats.amount)};
+        const known=share(metric.amount,stats.amount);
+        return {...g,...metric,rows:sample,share:known,protocolShare:stats.reported===stats.count?known:null};
       })
     };
     // 缓存上限由已校验的 3 个情境 × 41 个演示日 × 3 个窗口决定。

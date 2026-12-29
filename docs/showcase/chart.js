@@ -32,7 +32,7 @@ window.ChainChart = (() => {
         bars:samples.map(m=>m.amount),format:signed,label:"区间涨跌幅"};
     }
     if(s.plot==="width"){
-      return {titles:["上涨家数占比","上涨成交占比"],a:rows.map(r=>r.pairedBreadth),
+      return {titles:["上涨家数占比","上涨样本当日成交占比"],a:rows.map(r=>r.pairedBreadth),
         b:rows.map(r=>r.amountBreadth),format:pct,label:"同样本参与度",range:[0,100]};
     }
     return {titles:["模拟基准","样本中位数"],a:rows.map(r=>r.benchmark),b:rows.map(r=>r.median),

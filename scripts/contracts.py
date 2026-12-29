@@ -5,11 +5,13 @@ instead of quietly downgrading a new schema to a parse-only check.
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta, timezone
 import json
 from math import isfinite
 from pathlib import Path
 import re
+
+from interfaces.signal_plugin_protocol import parse_timestamp
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = {
@@ -91,9 +93,7 @@ def validate(item, schema, at="$"):
             if schema.get("format") == "date":
                 require(date.fromisoformat(item).isoformat() == item, at, "invalid date")
             if schema.get("format") == "date-time":
-                require(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", item),
-                        at, "expected an ISO timestamp with offset")
-                datetime.fromisoformat(item.replace("Z", "+00:00"))
+                parse_timestamp(item)
         except ValueError:
             raise ContractError(f"{at}: invalid date or time") from None
     elif isinstance(item, dict):
@@ -140,12 +140,22 @@ def check_board(board, at="board"):
     return nodes
 
 
+def local_event_time(value):
+    try:
+        return parse_timestamp(value).astimezone(timezone(timedelta(hours=8)))
+    except (OverflowError, ValueError):
+        raise ContractError("invalid event time") from None
+
+
 def check_research(boards, theses, events):
     chains = index(boards, "sector_id", "chains")
     companies = {}
     for cid, board in chains.items():
         check_board(board, cid)
-        for c in board["companies"]:
+        examples = board["companies"]
+        require(examples and len({c["node_id"] for c in examples}) == len(examples), cid,
+                "the showcase needs example roles on distinct nodes")
+        for c in examples:
             key = c["entity_id"]
             require(key not in companies, cid, "ambiguous entity")
             companies[key] = (cid, c["node_id"])
@@ -176,9 +186,8 @@ def check_research(boards, theses, events):
             event = event_by_id.get(ref)
             require(event and event.get("thesis_id") == tid and
                     set(event["entities"]) == set(thesis["mapped_entities"]), tid, "broken event reference")
-            stamp = datetime.fromisoformat(event["published_at"].replace("Z", "+00:00"))
-            local = stamp.astimezone(timezone(timedelta(hours=8)))
-            require(local.date().isoformat() <= chains[thesis["sector_id"]]["asof"], tid, "future event")
+            stamp = local_event_time(event["published_at"])
+            require(stamp.date().isoformat() <= chains[thesis["sector_id"]]["asof"], tid, "future event")
             require(last is None or stamp > last, tid, "events must be ordered by publication")
             last = stamp
             grouped.add(ref)
