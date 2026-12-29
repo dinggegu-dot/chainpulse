@@ -3,6 +3,24 @@
     "thesis_id": "TH-AC-01",
     "sector_id": "ai_compute_infra",
     "node_id": "ac_l3_resin_foil",
+    "catalyst_id": "EV-AC-01-SEED",
+    "published_at": "2026-12-08T09:30:00+08:00",
+    "title": "提出材料替换假设",
+    "grade": "B",
+    "source_authority": "L2_IR_OR_SUPPLY_CHAIN",
+    "evidence_stage": "NONE",
+    "source_name": "合成教学记录",
+    "summary": "示例供应链记录提出降损要求，板厂尚未确认批量采购。先记录验证进度和次批采购两个观察项。",
+    "action_on_thesis": "new_lead",
+    "entities": [
+      "EXAMPLE-AC-01"
+    ],
+    "reviewed_status": "proposed"
+  },
+  {
+    "thesis_id": "TH-AC-01",
+    "sector_id": "ai_compute_infra",
+    "node_id": "ac_l3_resin_foil",
     "catalyst_id": "EV-AC-01",
     "published_at": "2026-12-22T10:00:00+08:00",
     "title": "首批小单通过验证",
@@ -14,7 +32,26 @@
     "action_on_thesis": "strengthen",
     "entities": [
       "EXAMPLE-AC-01"
-    ]
+    ],
+    "reviewed_status": "strengthened"
+  },
+  {
+    "thesis_id": "TH-GP-01",
+    "sector_id": "aidc_grid_power",
+    "node_id": "gp_l2_tap_changer",
+    "catalyst_id": "EV-GP-01-SEED",
+    "published_at": "2026-12-08T09:30:00+08:00",
+    "title": "扩容计划进入立项",
+    "grade": "B",
+    "source_authority": "L2_IR_OR_SUPPLY_CHAIN",
+    "evidence_stage": "F",
+    "source_name": "合成教学记录",
+    "summary": "示范项目公布扩容范围，设备规格和供应商未定。需等招标清单核实分接开关用量。",
+    "action_on_thesis": "new_lead",
+    "entities": [
+      "EXAMPLE-GP-01"
+    ],
+    "reviewed_status": "proposed"
   },
   {
     "thesis_id": "TH-GP-01",
@@ -31,7 +68,26 @@
     "action_on_thesis": "revise",
     "entities": [
       "EXAMPLE-GP-01"
-    ]
+    ],
+    "reviewed_status": "revised"
+  },
+  {
+    "thesis_id": "TH-EA-01",
+    "sector_id": "embodied_ai",
+    "node_id": "ea_l2_screw",
+    "catalyst_id": "EV-EA-01-SEED",
+    "published_at": "2026-12-08T09:30:00+08:00",
+    "title": "传动件进入送样",
+    "grade": "B",
+    "source_authority": "L3_INDUSTRY_DATA",
+    "evidence_stage": "O",
+    "source_name": "合成教学记录",
+    "summary": "样板客户收到首批丝杠样件。能否批量供货取决于寿命测试和生产良率。",
+    "action_on_thesis": "new_lead",
+    "entities": [
+      "EXAMPLE-EA-01"
+    ],
+    "reviewed_status": "proposed"
   },
   {
     "thesis_id": "TH-EA-01",
@@ -48,7 +104,8 @@
     "action_on_thesis": "revise",
     "entities": [
       "EXAMPLE-EA-01"
-    ]
+    ],
+    "reviewed_status": "contested"
   },
   {
     "thesis_id": "TH-EA-02",
@@ -65,6 +122,7 @@
     "action_on_thesis": "new_lead",
     "entities": [
       "EXAMPLE-EA-02"
-    ]
+    ],
+    "reviewed_status": "proposed"
   }
 ]

@@ -87,3 +87,36 @@ class ExampleTests(unittest.TestCase):
                 market = deepcopy(self.data["market"])
                 market[table][0].update(change)
                 check_market(market, roles)
+
+    def test_no_silent_loss_or_reordering_of_evidence(self):
+        for change in [
+            lambda d: d["events"][0].pop("node_id"),
+            lambda d: d["events"][0].pop("source_name"),
+            lambda d: d["events"][0].update(entities=["EXAMPLE-AC-01"] * 2),
+            lambda d: d["events"][1].update(published_at="2026-12-22T18:00:00Z"),
+            lambda d: d["events"][1].update(reviewed_status="invalidated"),
+            lambda d: d["theses"][0]["source_refs"].reverse(),
+            lambda d: d["theses"].pop(),
+            lambda d: d["theses"].append(dict(d["theses"][0], thesis_id="new")),
+        ]:
+            with self.assertRaises(ContractError):
+                data = deepcopy(self.data)
+                change(data)
+                check_research(data["chains"], data["theses"], data["events"])
+
+    def test_market_names_group_sizes_and_product_only_roles(self):
+        roles = check_research(self.data["chains"], self.data["theses"], self.data["events"])
+        for change in [
+            lambda d: d["members"][1].update(sample_node="ea_l1_hand"),
+            lambda d: d["members"][1].update(group="robot"),
+            lambda d: d["members"][2].update(name=" "),
+            lambda d: d["groups"][0].update(label=d["groups"][1]["label"]),
+            lambda d: d["scenes"][2].update(missing_amount=["C-02", "C-02"]),
+            lambda d: d["scenes"][2].update(missing_amount="C-02"),
+            lambda d: d["scenes"][2].update(missing_amount=[]),
+            lambda d: d.update(sessions=1),
+        ]:
+            with self.assertRaises(ContractError):
+                market = deepcopy(self.data["market"])
+                change(market)
+                check_market(market, roles, self.data["chains"])

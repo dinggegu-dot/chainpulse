@@ -38,6 +38,10 @@
     "action_on_thesis": {
       "enum": ["strengthen", "revise", "falsify", "new_lead", "noise"]
     },
+    "reviewed_status": {
+      "description": "Researcher's recorded state after reviewing this event. It is independent of event grade.",
+      "enum": ["proposed", "strengthened", "revised", "contested", "invalidated"]
+    },
     "expectation_gap": { "type": "string" },
     "entities": {
       "type": "array",

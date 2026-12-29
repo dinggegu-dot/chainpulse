@@ -2,93 +2,48 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>ChainPulse · 链脉 — 产业认知与实时市场观察系统公开设计展厅</title>
-  <meta name="description" content="AI 重构时代的产业认知与实时市场观察系统公开设计展厅：开源产业链四级穿刺与活逻辑 Skills、双速内存实时行情总线架构与 BYOS 私有内核隔离设计。">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./showcase/style.css">
-  <script defer src="./showcase/data.js"></script>
-  <script defer src="./showcase/app.js"></script>
+  <meta name="theme-color" content="#075d59">
+  <title>链脉 ChainPulse · 市场观察</title>
+  <meta name="description" content="用 21 个合成样本核对市场分歧，从三条产业链追踪到产品、产业化证据与反证。开源研究工具，离线可用。">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=996758a5a32d">
+  <link rel="stylesheet" href="./showcase/style.css?v=8f7b86d21e43">
+  <link rel="stylesheet" href="./showcase/market.css?v=c749aaca3bb4">
+  <link rel="stylesheet" href="./showcase/research.css?v=e2258f71a401">
+  <script defer src="./showcase/fixtures.js?v=11c85b4ecc3e"></script>
+  <script defer src="./showcase/data.js?v=b79d8d189b2c"></script>
+  <script defer src="./showcase/model.js?v=4d44fc3c5336"></script>
+  <script defer src="./showcase/route.js?v=83234f17dfb7"></script>
+  <script defer src="./showcase/ui.js?v=5f1c0c3bf640"></script>
+  <script defer src="./showcase/chart.js?v=fbee9ffadcd9"></script>
+  <script defer src="./showcase/market.js?v=125100309785"></script>
+  <script defer src="./showcase/intraday.js?v=d29b2782ad24"></script>
+  <script defer src="./showcase/research.js?v=535afb65b3b1"></script>
+  <script defer src="./showcase/lab.js?v=01593b13b2cc"></script>
+  <script defer src="./showcase/app.js?v=19d1e9ca8c10"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Obsidian Pulse Header -->
-    <header class="pulsebar" role="banner">
-      <div class="pulsebar-left">
-        <span class="brand-badge" aria-hidden="true">CP</span>
-        <div class="brand-title">
-          <strong>CHAINPULSE · 链脉</strong>
-          <small>INDUSTRIAL CHAIN × MARKET PULSE</small>
-        </div>
-        <span class="pill-boundary" title="本展厅仅含公开产业结构与教学合成模拟数据，不含私有选股指标与实盘数据">
-          <span class="dot-teal"></span>开源架构 · 合成演示数据
-        </span>
+  <a class="skip" href="#stage">跳到当前内容</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#pulse" aria-label="链脉首页"><img src="./favicon.svg?v=996758a5a32d" width="36" height="36" alt="">链脉 <span>ChainPulse</span></a>
+      <nav id="navigation" aria-label="工作区"></nav>
+      <div class="resources">
+        <button class="plain" id="about" type="button" aria-haspopup="dialog">口径说明</button>
+        <a id="source" class="source" href="https://github.com/dinggegu-dot/chainpulse" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-
-      <nav class="mode-tabs" role="tablist" aria-label="系统设计视图切换">
-        <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="stage" data-tab="chains" id="tab-chains">
-          <span class="tab-key">1</span><span>产业认知图谱</span>
-        </button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="pulse" id="tab-pulse">
-          <span class="tab-key">2</span><span>实时总线与观察</span>
-        </button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="boundary" id="tab-boundary">
-          <span class="tab-key">3</span><span>客观档案与边界</span>
-        </button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="stage" data-tab="skills" id="tab-skills">
-          <span class="tab-key">4</span><span>开源 Skills 试算</span>
-        </button>
-      </nav>
-
-      <div class="pulsebar-right">
-        <a class="top-link" href="https://github.com/dinggegu-dot/chainpulse" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
-        <a class="top-link top-link-gold" href="https://dinggegu-dot.github.io/" target="_blank" rel="noopener noreferrer">AI Works 主页 ↗</a>
-      </div>
-    </header>
-
-    <!-- Editorial Hero Strip -->
-    <section class="hero-strip" aria-label="系统运作核心逻辑">
-      <div class="hero-copy">
-        <div class="eyebrow">TWO-STAGE COGNITIVE ARCHITECTURE · AI ERA</div>
-        <h1>先以产业链变迁认知世界增量，再用实时系统连接市场脉搏。</h1>
-        <p>
-          在 AI 重构千行百业的时代，本系统将<strong>「产业认知层（开源 Agent Skills + 四级穿刺拓扑 + 活逻辑演化）」</strong>与<strong>「实时行情监控与客观观察架构」</strong>彻底解耦于个人私有信号内核（BYOS），既沉淀可复用的产业研究范式，又严密保护私有数据分析方法与实盘隐私。
-        </p>
-      </div>
-      <div class="hero-stats" aria-label="公开设计概览">
-        <div class="stat-cell">
-          <span class="stat-k">开源技能套件</span>
-          <strong class="stat-v">3 Skills</strong>
-          <span class="stat-sub">筛选 · 演化 · 情报降噪</span>
-        </div>
-        <div class="stat-cell">
-          <span class="stat-k">商业本质原型</span>
-          <strong class="stat-v">6 Archetypes</strong>
-          <span class="stat-sub">拒绝全行业套硬件模板</span>
-        </div>
-        <div class="stat-cell">
-          <span class="stat-k">双速内存总线</span>
-          <strong class="stat-v">2s / 15s</strong>
-          <span class="stat-sub">0 磁盘堆积 · 休市 0 CPU</span>
-        </div>
-        <div class="stat-cell stat-cell-dark">
-          <span class="stat-k">私有指标内核</span>
-          <strong class="stat-v">Redacted</strong>
-          <span class="stat-sub">SignalPlugin 物理隔离</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Interactive Stage -->
-    <main class="stage" id="stage" role="tabpanel" aria-labelledby="tab-chains"></main>
-
-    <!-- Quiet Footer -->
-    <footer class="footer-bar">
-      <span>ChainPulse · 链脉 — MIT Public Architecture &amp; Open Skills Showcase</span>
-      <span class="footer-warn">声明：页面所有行情曲线、阵营热度与示范标的均为教学合成数据，仅展示方法论与系统设计，绝不构成任何投资建议。</span>
-    </footer>
-  </div>
+    </div>
+  </header>
+  <main id="stage" class="wrap" tabindex="-1">
+    <noscript>请启用 JavaScript 打开交互演示。也可以查看 <a href="https://github.com/dinggegu-dot/chainpulse/tree/main/examples">公开 JSON 样本</a>。</noscript>
+  </main>
+  <footer class="wrap site-end">
+    <span>链脉 · 合成教学样本，不连接行情或交易账户</span>
+    <a href="https://github.com/dinggegu-dot/chainpulse/tree/main/examples" target="_blank" rel="noopener noreferrer">查看原始样例 ↗</a>
+  </footer>
+  <div class="sr" role="status" id="feedback"></div>
+  <dialog id="method" aria-labelledby="method-title"></dialog>
 </body>
 </html>

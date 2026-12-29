@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
+import re
 from pathlib import Path
 
 if __package__:
@@ -11,6 +13,14 @@ else:
     from contracts import ROOT, load_examples
 
 OUTPUT = ROOT / "docs/showcase/fixtures.js"
+
+# Common shocks in basis points, independent of any exchange or real asset.
+SHOCKS = (
+    -19, 12, 38, 17, -17, -53, -102, 49, -22, 6,
+    38, 61, 23, -7, -32, 18, 14, -8, -31, 57,
+    26, 3, -21, -46, -74, 37, 64, 29, -30, -12,
+    42, 81, -25, 2, -16, -67, -25, 10, 41, -14,
+)
 
 
 def series(market, scene):
@@ -21,16 +31,19 @@ def series(market, scene):
         changes, amounts = [], []
         for day in range(1, market["sessions"] + 1):
             # Deterministic common variation plus independent moves and a group cycle.
-            cycle = (day * 17 + 13) % 19 - 9
+            common = SHOCKS[(day - 1) % len(SHOCKS)]
             local = ((i + 7) * 37 + day * (13 + i) + day * day * 3) % 173 - 86
             group = ((day // 4 + i // 3 * 5) % 7 - 3) * 12
             tilt = 19 if broad else (48 if i in (0, 3) else -15)
-            bp = cycle * 6 + local + group + tilt
+            bp = common + local + group + tilt
             if day == market["sessions"]:
                 bp = scene["last_bp"][i]
             amount = 32 + member["weight"] * 9 + ((day + 1) * (i + 29)) % 64
             if day == market["sessions"] and member["id"] in scene["missing_amount"]:
                 amount = None
+            # A gap inside the tape should break the line through every affected window.
+            if scene["id"] == "partial" and day == 11 and member["id"] == "EXAMPLE-AC-01":
+                bp = None
             changes.append(bp)
             amounts.append(amount)
         samples.append({"id": member["id"], "bp": changes, "amount": amounts})
@@ -50,6 +63,21 @@ def source():
             + "window.ChainExamples = " + content.replace("<", "\\u003c") + ";\n")
 
 
+def versioned_index():
+    """Fingerprint local static resources so cached scripts cannot outlive the entry page."""
+    index = ROOT / "docs/index.html"
+    pattern = r'((?:src|href)=")(\./[a-zA-Z0-9_./-]+\.(?:js|css|svg))(?:\?v=[a-f0-9]+)?(")'
+
+    def replace(match):
+        asset = (index.parent / match[2]).resolve()
+        if not asset.is_relative_to(index.parent.resolve()) or not asset.is_file():
+            raise ValueError("unexpected page resource")
+        version = sha256(asset.read_bytes()).hexdigest()[:12]
+        return f"{match[1]}{match[2]}?v={version}{match[3]}"
+
+    return re.sub(pattern, replace, index.read_text(encoding="utf-8")).encode("utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare without changing files")
@@ -61,7 +89,14 @@ def main():
             return 1
     else:
         OUTPUT.write_bytes(result)
-    print(f"{OUTPUT.relative_to(ROOT)} verified ({len(result)} bytes)")
+    index = ROOT / "docs/index.html"
+    stamped = versioned_index()
+    if args.check and index.read_bytes() != stamped:
+        print("Asset versions are stale. Run python3 -B scripts/build_showcase.py")
+        return 1
+    if not args.check and index.read_bytes() != stamped:
+        index.write_bytes(stamped)
+    print(f"{OUTPUT.relative_to(ROOT)} and page resources verified ({len(result)} bytes)")
     return 0
 
 

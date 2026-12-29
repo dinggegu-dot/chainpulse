@@ -46,3 +46,54 @@ class HygieneTests(unittest.TestCase):
         self.assertEqual(len(links(self.public)), 2)
         (self.docs / "index.html").write_text('<script src="https://example.org/app.js"></script>')
         self.assertTrue(frontend(self.public))
+
+    def test_page_fingerprints_and_policy_fail_closed(self):
+        import re
+        import shutil
+        from scripts.contracts import ROOT
+        shutil.copytree(ROOT / "docs", self.docs, dirs_exist_ok=True)
+        html = self.docs / "index.html"
+        original = html.read_text(encoding="utf-8")
+        self.assertFalse(frontend(self.public))
+        first = re.search(r'<script defer [^>]+></script>', original).group(0)
+        for changed in [
+            original.replace("connect-src 'none'", "connect-src 'self'"),
+            original.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'"),
+            original.replace("default-src 'none'", "default-src *; default-src 'none'"),
+            original.replace(first, first * 2),
+            original.replace("</script>", "alert(1)</script>", 1),
+            original.replace("defer src=", "async src=", 1),
+            original.replace("?v=", "?unexpected=", 1),
+            original.replace("<body>", "<body onclick='x()'>"),
+            original.replace("<body>", "<body><iframe></iframe>"),
+        ]:
+            self.assertNotEqual(changed, original)
+            html.write_text(changed, encoding="utf-8")
+            self.assertTrue(frontend(self.public))
+        html.write_text(original, encoding="utf-8")
+        with (self.docs / "showcase/model.js").open("a", encoding="utf-8") as handle:
+            handle.write("\n// changed since build")
+        self.assertTrue(frontend(self.public))
+
+    def test_sensitive_filename_and_cache_directory_are_scanned(self):
+        canary = "nonpublic" + "_file"
+        extra = self.root / "rules.txt"
+        extra.write_text(canary)
+        cache = self.public / "__pycache__"
+        cache.mkdir()
+        (cache / (canary + ".md")).write_text("dummy")
+        errors = scan(self.public, patterns(self.public, extra))
+        self.assertEqual(len(errors), 1)
+        self.assertNotIn(canary, str(errors))
+
+    def test_all_ui_modules_are_versioned_and_loaded_in_order(self):
+        import re
+        from scripts.build_showcase import versioned_index
+        from scripts.contracts import ROOT
+        html = ROOT / "docs/index.html"
+        self.assertEqual(html.read_bytes(), versioned_index())
+        names = re.findall(r'<script defer src="[.]/showcase/(\w+)[.]js[?]v=[a-f0-9]{12}"></script>',
+                           html.read_text(encoding="utf-8"))
+        self.assertEqual(names, ["fixtures", "data", "model", "route", "ui", "chart", "market",
+                                 "intraday", "research", "lab", "app"])
+        self.assertEqual(set(names), {p.stem for p in (html.parent / "showcase").glob("*.js")})

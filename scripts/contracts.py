@@ -5,7 +5,7 @@ instead of quietly downgrading a new schema to a parse-only check.
 """
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 import json
 from math import isfinite
 from pathlib import Path
@@ -152,43 +152,80 @@ def check_research(boards, theses, events):
     thesis_by_id = index(theses, "thesis_id", "theses")
     event_by_id = index(events, "catalyst_id", "events")
     grouped = set()
+    covered = set()
     for records, kind in ((thesis_by_id, "thesis"), (event_by_id, "event")):
         schema = schema_for(kind)
         for key, row in records.items():
             validate(row, schema, key)
             ids = row.get("mapped_entities" if kind == "thesis" else "entities")
-            require(ids and all(companies.get(i) == (row["sector_id"], row["node_id"]) for i in ids),
-                    key, "entity must belong to this node and chain")
+            require(ids and len(ids) == len(set(ids)) and all(
+                companies.get(i) == (row.get("sector_id"), row.get("node_id")) for i in ids
+            ), key, "entity must belong to this node and chain")
+            if kind == "thesis":
+                require(not covered.intersection(ids), key, "multiple current theses for one role")
+                covered.update(ids)
+            else:
+                require(row.get("source_name") and row.get("reviewed_status"), key, "missing review record")
+    require(covered == set(companies), "theses", "example role without thesis")
     for tid, thesis in thesis_by_id.items():
         require(thesis["watch_triggers"] and thesis.get("source_refs"), tid, "missing evidence trail")
         refs = thesis["source_refs"]
         require(len(refs) == len(set(refs)), tid, "duplicate reference")
+        last = None
         for ref in refs:
             event = event_by_id.get(ref)
             require(event and event.get("thesis_id") == tid and
                     set(event["entities"]) == set(thesis["mapped_entities"]), tid, "broken event reference")
-            require(event["published_at"][:10] <= chains[thesis["sector_id"]]["asof"], tid, "future event")
+            stamp = datetime.fromisoformat(event["published_at"].replace("Z", "+00:00"))
+            local = stamp.astimezone(timezone(timedelta(hours=8)))
+            require(local.date().isoformat() <= chains[thesis["sector_id"]]["asof"], tid, "future event")
+            require(last is None or stamp > last, tid, "events must be ordered by publication")
+            last = stamp
             grouped.add(ref)
+        require(event_by_id[refs[-1]]["reviewed_status"] == thesis["status"], tid, "stale thesis state")
     require(grouped == set(event_by_id), "events", "orphan event")
     return companies
 
 
-def check_market(market, roles):
+def unique_names(rows, key, where):
+    names = [r.get(key) for r in rows.values()]
+    require(all(isinstance(s, str) and s.strip() == s and s for s in names)
+            and len(names) == len(set(names)), where, "blank or duplicate name")
+
+
+def check_market(market, roles, boards=None):
     require(set(market) == {"sessions", "unit", "members", "groups", "scenes"}, "market", "fields changed")
-    require(type(market["sessions"]) is int and 21 <= market["sessions"] <= 120, "market", "session count")
+    require(type(market["sessions"]) is int and market["sessions"] == 41, "market", "session count")
+    require(market["unit"] == "示意单位", "market", "unexpected turnover unit")
+    if boards is None:
+        boards = [read(p) for p in sorted((ROOT / "examples/chains").glob("*.json"))]
+    nodes = {b["sector_id"]: {n["node_id"] for n in b["chain_nodes"]} for b in boards}
     groups = index(market["groups"], "id", "market.groups")
     members = index(market["members"], "id", "market.members")
     scenes = index(market["scenes"], "id", "market.scenes")
     require(len(groups) == 7 and set(scenes) == {"narrow", "broad", "partial"}, "market", "scene coverage")
+    unique_names(groups, "label", "market.groups")
+    unique_names(scenes, "label", "market.scenes")
+    unique_names(members, "name", "market.members")
+    require({g.get("chain") for g in groups.values() if g.get("chain")} == set(nodes), "market", "unmapped chain")
+    require(sum(g.get("chain") is not None for g in groups.values()) == len(nodes), "market", "duplicate chain")
+    require("compute" in groups and len(roles) == 4, "market", "initial selection missing")
     for key, group in groups.items():
-        require(set(group) == {"id","label","chain"} and
+        require(set(group) == {"id", "label", "chain"} and
                 (group["chain"] is None or group["chain"] in {s for s, _ in roles.values()}),
                 key, "invalid chain mapping")
     require(set(roles).issubset(members), "market", "missing example entity")
     require({m.get("group") for m in members.values()} == set(groups), "market", "invalid or empty group")
+    require(all(sum(r["group"] == g for r in members.values()) == 3 for g in groups), "market", "group size")
     for key, row in members.items():
-        require(set(row) == ({"id","name","group","weight","risk"} if key in roles else {"id","name","group","weight"}),
-                key, "unexpected member fields")
+        chain = groups[row["group"]]["chain"]
+        expected = {"id", "name", "group", "weight"}
+        if key in roles:
+            expected.add("risk")
+        elif chain is not None:
+            expected.add("sample_node")
+            require(row.get("sample_node") in nodes[chain], key, "unknown sector node")
+        require(set(row) == expected, key, "unexpected member fields")
         require(type(row["weight"]) is int and row["weight"] > 0, key, "invalid weight")
         if key in roles:
             flags = row["risk"]
@@ -202,7 +239,12 @@ def check_market(market, roles):
         require(isinstance(values, list) and len(values) == len(members) and
                 all((v is None and key == "partial") or (type(v) is int and -10000 < v < 10000) for v in values),
                 key, "one valid basis point change required per member")
-        require(set(scene["missing_amount"]).issubset(members), key, "unknown turnover member")
+        absent = scene["missing_amount"]
+        require(isinstance(absent, list) and all(isinstance(item, str) and item in members for item in absent)
+                and len(absent) == len(set(absent)) and (not absent or key == "partial"),
+                key, "unknown or repeated turnover member")
+        if key == "partial":
+            require(None in values and absent, key, "partial scenario needs both gaps")
 
 
 def load_examples():
@@ -212,5 +254,5 @@ def load_examples():
     events = read(examples / "research/catalysts.json")
     market = read(examples / "market.json")
     roles = check_research(boards, theses, events)
-    check_market(market, roles)
+    check_market(market, roles, boards)
     return dict(chains=boards, theses=theses, events=events, market=market)

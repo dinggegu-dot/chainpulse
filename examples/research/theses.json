@@ -15,6 +15,7 @@
       "EXAMPLE-AC-01"
     ],
     "source_refs": [
+      "EV-AC-01-SEED",
       "EV-AC-01"
     ]
   },
@@ -34,6 +35,7 @@
       "EXAMPLE-GP-01"
     ],
     "source_refs": [
+      "EV-GP-01-SEED",
       "EV-GP-01"
     ]
   },
@@ -53,6 +55,7 @@
       "EXAMPLE-EA-01"
     ],
     "source_refs": [
+      "EV-EA-01-SEED",
       "EV-EA-01"
     ]
   },

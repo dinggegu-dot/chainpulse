@@ -1,6 +1,7 @@
 """Repository checks. Reports contain rule numbers, never the matched content."""
 from __future__ import annotations
 
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -26,9 +27,9 @@ PATTERNS = (
 def paths(root):
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
-        if ".git" in rel.parts:
+        if rel.parts[0] == ".git" and not path.is_symlink():
             continue
-        if path.is_symlink() or (path.is_file() and "__pycache__" not in rel.parts):
+        if path.is_symlink() or path.is_file():
             yield path
 
 
@@ -47,6 +48,9 @@ def scan(root, rules):
     errors = []
     for path in paths(root):
         rel = path.relative_to(root)
+        if any(rx.search(str(rel)) for rx in rules):
+            errors.append("sensitive filename (redacted)")
+            continue
         if path.is_symlink() or (path.name not in SPECIAL and path.suffix.lower() not in TEXT):
             errors.append(f"{rel}: unreviewed file type or symbolic link")
             continue
@@ -60,7 +64,7 @@ def scan(root, rules):
         if path.name == ".gitignore":
             body = re.sub(r"(?m)^\*\.(?:sqlite3?(?:-wal|-shm)?|npz|parquet|db)$", "", body)
         for number, rx in enumerate(rules, 1):
-            if rx.search(str(rel)) or rx.search(body):
+            if rx.search(body):
                 errors.append(f"{rel}: pattern #{number}")
     return errors
 
@@ -95,28 +99,57 @@ class Page(HTMLParser):
         self.errors = []
         self.csp = False
         self.loaded = set()
+        self.in_script = False
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
-        if tag in {"style", "iframe", "object", "embed", "base"} or any(
+        if len(fields) != len(attrs):
+            self.errors.append("duplicate attribute")
+        if tag in {"style", "iframe", "object", "embed", "base", "form"} or any(
                 a == "style" or a.startswith("on") for a in fields):
             self.errors.append("inline style, handler or embedded content")
         if tag == "meta" and fields.get("http-equiv", "").lower() == "content-security-policy":
-            policy = set(s.strip() for s in fields.get("content", "").split(";"))
-            self.csp = {"default-src 'none'", "script-src 'self'", "style-src 'self'",
-                        "connect-src 'none'", "base-uri 'none'", "form-action 'none'"}.issubset(policy)
+            directives = [s.strip() for s in fields.get("content", "").split(";") if s.strip()]
+            required = {"default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'",
+                        "connect-src 'none'", "font-src 'self'", "base-uri 'none'", "form-action 'none'"}
+            if self.csp or len(directives) != len(required) or set(directives) != required:
+                self.errors.append("unexpected policy")
+            self.csp = True
+        elif tag == "meta" and "http-equiv" in fields:
+            self.errors.append("unexpected header override")
         if tag in {"script", "link", "img"}:
             target = fields.get("href" if tag == "link" else "src") or ""
             if not self.csp or not inside(self.base, self.html, target):
                 self.errors.append("asset is not local or precedes the policy")
+            else:
+                asset = (self.html.parent / urlparse(target).path).resolve()
+                version = sha256(asset.read_bytes()).hexdigest()[:12]
+                types = {"script": {".js"}, "link": {".css", ".svg"}, "img": {".svg"}}
+                if (asset.suffix not in types[tag] or urlparse(target).query != "v=" + version
+                        or "srcset" in fields or urlparse(target).fragment):
+                    self.errors.append("unexpected resource type or stale fingerprint")
             if tag == "script":
+                self.in_script = True
+                if "defer" not in fields or "async" in fields:
+                    self.errors.append("use ordered deferred scripts")
                 if target in self.loaded:
                     self.errors.append("script loaded more than once")
                 self.loaded.add(target)
         if tag == "a":
             href = fields.get("href") or ""
-            if not href.startswith(("#", "https://")) and not inside(self.base, self.html, href):
+            if not href.startswith(("#", "https://github.com/dinggegu-dot/chainpulse")) and not inside(
+                    self.base, self.html, href):
                 self.errors.append("invalid link")
+            if fields.get("target") == "_blank" and not {"noopener", "noreferrer"} <= set(fields.get("rel", "").split()):
+                self.errors.append("external tab retains page access")
+
+    def handle_data(self, data):
+        if self.in_script and data.strip():
+            self.errors.append("inline script")
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_script = False
 
 
 def frontend(root):
@@ -135,6 +168,8 @@ def frontend(root):
             doc.close()
             if not doc.csp:
                 doc.errors.append("strict CSP required")
+            if not doc.loaded:
+                doc.errors.append("no page script")
             errors.extend(f"{path.name}: {msg}" for msg in doc.errors)
         if ext in {".js", ".mjs"} and re.search(
             r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval|document\.write|fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage)\b"
