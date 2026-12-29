@@ -171,7 +171,7 @@ def check_byos_protocol() -> list[str]:
                 pulse=pulse,
                 chain_context=ctx,
                 macro_camp_share_pct=26.4,
-                red_team=RedTeamChecks(),
+                red_team=RedTeamChecks(False, False, False, False),
             )
         )
         if ok_res.state != "REDACTED":
