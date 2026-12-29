@@ -49,12 +49,14 @@ window.ChainIntraday = (() => {
     const views=svg("svg",{viewBox:"0 0 760 222",preserveAspectRatio:"none","aria-hidden":"true"});
     const prices=bars.flatMap(b=>[b.low,b.high]).filter(finite);
     const lo=Math.min(10000,...prices)-4,hi=Math.max(10000,...prices)+4;
-    const max=Math.max(1,...bars.flatMap(b=>[b.amount,b.estimate]).filter(finite));
+    const volumes=bars.flatMap(b=>[b.amount,b.estimate]).filter(finite);
+    const max=Math.max(1,...volumes);
     const y=v=>8+130*(hi-v)/(hi-lo);
     const yVol=v=>219-57*v/max;
     const rule=y=>views.append(svg("line",{x1:0,x2:width,y1:y,y2:y,class:"gridline"}));
-    rule(y(10000));
-    rule(149);
+    rule(y(hi));rule(y((lo+hi)/2));rule(y(lo));
+    if(prices.length)views.append(svg("line",{x1:0,x2:width,y1:y(10000),y2:y(10000),class:"zero-line"}));
+    rule(149);rule(yVol(max));
     rule(220);
     const area=(x,top,bottom,cls)=>svg("rect",{x:x-body/2,y:top,width:body,height:Math.max(1.25,bottom-top),class:cls});
     bars.forEach((b,i)=>{
@@ -67,7 +69,12 @@ window.ChainIntraday = (() => {
       if(finite(b.amount)&&b.amount>0)views.append(area(x,yVol(b.amount),219,"active-bar"));
       if(finite(b.estimate)&&b.estimate>0)views.append(area(x,yVol(b.estimate),219,"expected"));
     });
-    return h("div","period-chart",views,!prices.length?h("span","period-empty","缺少可比报价"):null);
+    const levels=h("div","period-axis",
+      [hi,(lo+hi)/2,lo].map(v=>h("span","",prices.length?price(v):"—")),
+      h("span","",volumes.length?price(Math.max(...volumes)):"—"),h("span","","成交"));
+    const labels=h("div","period-time",[0,60,120,180,240].map(n=>h("span","",n+(n===240?" 分":""))));
+    return h("div","period-chart",levels,views,labels,
+      !prices.length?h("span","period-empty","缺少可比报价"):null);
   }
   const price=v=>finite(v)?num(v/100,2):"—";
   function practice(s,row){
@@ -91,7 +98,8 @@ window.ChainIntraday = (() => {
       screen.replaceChildren(draw(bars,period));
       stats.replaceChildren(tag(b.partial?"末柱形成中":"末柱已结束",b.partial?"warn":""),
         h("span","","开 "+price(b.open)+"　高 "+price(b.high)+"　低 "+price(b.low)+"　收 "+price(b.close)),
-        h("span","","末柱成交 "+price(b.amount)+"　均速推算 "+price(b.estimate)));
+        h("span","","末柱成交 "+price(b.amount)+"　均速推算 "+price(b.estimate)),
+        h("span","period-amount","累计成交 "+price(bars.every(v=>finite(v.amount))?bars.reduce((sum,v)=>sum+v.amount,0):null)));
     }
     function pick(value){
       period=value;
@@ -105,7 +113,7 @@ window.ChainIntraday = (() => {
     slider.oninput=update;
     details.append(summary,hint("用完整日值构造 48 个五分钟片段，参考价 100。拖动时间，只聚合已走过的片段。此处演示计算过程，不能用于回测。"),
       controls,stats,screen,h("div","period-step",slider,latest),
-      hint("空心为上涨，实心为下跌。下方实柱为本周期已成交，虚框按已过时间等速推算整柱金额。金额单位与上图相同，推算不计入日成交。"));
+      hint("空心涨、实心跌，基准线为 100。下方实柱是已成交额，虚框按已过时间推算本柱总额。推算不计入累计成交。"));
     details.ontoggle=()=>{if(details.open&&!screen.childElementCount)pick(period);};
     return details;
   }

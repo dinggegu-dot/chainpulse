@@ -153,8 +153,18 @@
 .period-values {margin:12px 0 7px}
 .period-step {margin:7px 0 9px}
 .period-step input {flex:1;min-width:0;height:30px}
-.period-chart {position:relative;height:205px}
-.period-chart svg {width:100%;height:100%}
+.period-chart {position:relative;display:grid;grid-template-columns:51px minmax(0,1fr);grid-template-rows:1fr 20px;height:237px;margin-top:10px}
+.period-chart svg {width:100%;min-height:0;min-width:0;height:100%}
+.period-time,.period-axis {font-size:11px;color:var(--muted);font-weight:500}
+.period-time {display:flex;grid-column:2;align-items:flex-end;justify-content:space-between}
+.period-axis {position:relative}
+.period-axis span {position:absolute;transform:translateY(-50%);line-height:1.1}
+.period-axis span:first-child {top:3.6%}
+.period-axis span:nth-child(2) {top:32.9%}
+.period-axis span:nth-child(3) {top:62.2%}
+.period-axis span:nth-child(4) {top:73%}
+.period-axis span:last-child {top:96%}
+.period-amount {color:var(--accent)}
 .period-empty {position:absolute;top:30%;left:30%;color:var(--muted)}
 .candle,.expected {vector-effect:non-scaling-stroke;stroke-width:1.4}
 .candle.rise {stroke:var(--up);fill:white}
@@ -162,7 +172,8 @@
 .candle.unchanged {stroke:var(--muted);fill:var(--muted)}
 .expected {stroke:var(--accent);fill:none;stroke-dasharray:3 3}
 @media (max-width:620px) {
-  .period-chart {height:174px}
+  .period-chart {height:196px;grid-template-columns:43px minmax(0,1fr)}
+  .period-axis,.period-time {font-size:10px}
   .period-values {font-size:12px}
   .period-controls .small .choice {padding-inline:9px}
 }
