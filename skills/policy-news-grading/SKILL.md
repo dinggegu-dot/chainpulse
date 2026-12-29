@@ -7,7 +7,7 @@ description: 用于「政策与产业情报 Agent」对外部政策、行业大�
 
 ## 目标
 
-只把真正改变产业主要矛盾、推动订单兑现或证伪旧逻辑的高价值情报送入产业认知层，把 90% 的水稿、旧闻和概念炒作挡在门外。结构化输出格式见 [catalyst-schema.json](references/catalyst-schema.json)。
+只把真正改变产业主要矛盾、推动订单兑现或证伪旧逻辑的高价值情报送入产业认知层，标记重复报道、旧闻与未证实消息，保留核验理由。结构化输出格式见 [catalyst-schema.json](references/catalyst-schema.json)。
 
 ## 合规与信源红线
 

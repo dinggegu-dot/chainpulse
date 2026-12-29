@@ -1,0 +1,81 @@
+[
+  {
+    "thesis_id": "TH-AC-01",
+    "sector_id": "ai_compute_infra",
+    "node_id": "ac_l3_resin_foil",
+    "title": "介电损耗能否转化为重复订单",
+    "status": "strengthened",
+    "premise": "降低高速板材的信号损耗可以减少重传，但客户验证与良率决定材料商能否获得持续订单。",
+    "watch_triggers": [
+      "跟进第二批订单是否复购",
+      "核对树脂良率和单板用量"
+    ],
+    "falsification": "若覆铜板头部客户验证延期超过两季，或海外材料龙头大幅降价扩产则预期差收窄。",
+    "mapped_entities": [
+      "EXAMPLE-AC-01"
+    ],
+    "source_refs": [
+      "EV-AC-01-SEED",
+      "EV-AC-01"
+    ]
+  },
+  {
+    "thesis_id": "TH-GP-01",
+    "sector_id": "aidc_grid_power",
+    "node_id": "gp_l2_tap_changer",
+    "title": "电网扩建是否带来分接开关增量",
+    "status": "revised",
+    "premise": "高压设备订单增长只有转为配套采购且交付合格，才会传导到开关环节。",
+    "watch_triggers": [
+      "核对招标设备的配套清单",
+      "核对开关厂交付周期"
+    ],
+    "falsification": "若全球电网资本开支增速显著回落或海外贸易壁垒导致出口交付受阻则景气假设修正。",
+    "mapped_entities": [
+      "EXAMPLE-GP-01"
+    ],
+    "source_refs": [
+      "EV-GP-01-SEED",
+      "EV-GP-01"
+    ]
+  },
+  {
+    "thesis_id": "TH-EA-01",
+    "sector_id": "embodied_ai",
+    "node_id": "ea_l2_screw",
+    "title": "丝杠产能能否跨过精度瓶颈",
+    "status": "contested",
+    "premise": "精度指标需要在连续批次上保持，样品通过测试不能替代量产验证。",
+    "watch_triggers": [
+      "核对连续三批合格率",
+      "追踪客户的寿命测试"
+    ],
+    "falsification": "若主流本体厂转向低成本替代传动路线，或内螺纹加工良率连续两季无法达标则逻辑证伪。",
+    "mapped_entities": [
+      "EXAMPLE-EA-01"
+    ],
+    "source_refs": [
+      "EV-EA-01-SEED",
+      "EV-EA-01"
+    ]
+  },
+  {
+    "thesis_id": "TH-EA-02",
+    "sector_id": "embodied_ai",
+    "node_id": "ea_l4_dfbp",
+    "title": "高纯单体的多场景需求能否独立验证",
+    "status": "proposed",
+    "premise": "材料能否受益取决于高纯规格下的有效需求，跨行业标签本身不能换算为销量。",
+    "watch_triggers": [
+      "拆分不同终端的采购量",
+      "核对单位耗用与替代材料"
+    ],
+    "falsification": "若行业新增单体产能集中释放导致加工费大幅下行则利润弹性证伪。",
+    "mapped_entities": [
+      "EXAMPLE-EA-02"
+    ],
+    "source_refs": [
+      "EV-EA-02"
+    ]
+  }
+]

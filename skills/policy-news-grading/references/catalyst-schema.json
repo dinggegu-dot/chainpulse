@@ -15,7 +15,7 @@
   ],
   "properties": {
     "catalyst_id": { "type": "string" },
-    "published_at": { "type": "string" },
+    "published_at": { "type": "string", "format": "date-time" },
     "sector_id": { "type": "string" },
     "node_id": { "type": ["string", "null"] },
     "thesis_id": { "type": ["string", "null"] },
@@ -37,6 +37,10 @@
     "summary": { "type": "string" },
     "action_on_thesis": {
       "enum": ["strengthen", "revise", "falsify", "new_lead", "noise"]
+    },
+    "reviewed_status": {
+      "description": "Researcher's recorded state after reviewing this event. It is independent of event grade.",
+      "enum": ["proposed", "strengthened", "revised", "contested", "invalidated"]
     },
     "expectation_gap": { "type": "string" },
     "entities": {

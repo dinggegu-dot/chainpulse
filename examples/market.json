@@ -1,0 +1,41 @@
+{
+  "unit": "示意单位",
+  "sessions": 41,
+  "groups": [
+    {"id":"compute", "label":"算力互联", "chain":"ai_compute_infra"},
+    {"id":"grid", "label":"电力基建", "chain":"aidc_grid_power"},
+    {"id":"robot", "label":"具身智能", "chain":"embodied_ai"},
+    {"id":"staples", "label":"必选消费", "chain":null},
+    {"id":"materials", "label":"基础材料", "chain":null},
+    {"id":"dividend", "label":"高股息", "chain":null},
+    {"id":"finance", "label":"金融地产", "chain":null}
+  ],
+  "members": [
+    {"id":"EXAMPLE-AC-01", "group":"compute", "name":"低介电材料", "weight":24, "risk":[false,false,false,false]},
+    {"id":"C-02", "group":"compute", "name":"高速互联", "sample_node":"ac_l1_interconnect", "weight":8},
+    {"id":"C-03", "group":"compute", "name":"液冷组件", "sample_node":"ac_l1_cooling", "weight":5},
+    {"id":"EXAMPLE-GP-01", "group":"grid", "name":"分接开关", "weight":14, "risk":[false,true,false,false]},
+    {"id":"G-02", "group":"grid", "name":"直流配电", "sample_node":"gp_l1_aidc_power", "weight":4},
+    {"id":"G-03", "group":"grid", "name":"柔直输电", "sample_node":"gp_l1_uhv", "weight":4},
+    {"id":"EXAMPLE-EA-01", "group":"robot", "name":"精密传动", "weight":5, "risk":[false,false,true,false]},
+    {"id":"EXAMPLE-EA-02", "group":"robot", "name":"高纯单体", "weight":4, "risk":[false,null,false,false]},
+    {"id":"R-03", "group":"robot", "name":"触觉传感", "sample_node":"ea_l2_tactile", "weight":3},
+    {"id":"S-01", "group":"staples", "name":"谷物加工", "weight":3},
+    {"id":"S-02", "group":"staples", "name":"日用护理", "weight":2},
+    {"id":"S-03", "group":"staples", "name":"基础食品", "weight":2},
+    {"id":"M-01", "group":"materials", "name":"铜材加工", "weight":3},
+    {"id":"M-02", "group":"materials", "name":"工业陶瓷", "weight":2},
+    {"id":"M-03", "group":"materials", "name":"复合板材", "weight":2},
+    {"id":"D-01", "group":"dividend", "name":"水务运营", "weight":4},
+    {"id":"D-02", "group":"dividend", "name":"公路运营", "weight":3},
+    {"id":"D-03", "group":"dividend", "name":"港口运营", "weight":2},
+    {"id":"F-01", "group":"finance", "name":"财险服务", "weight":3},
+    {"id":"F-02", "group":"finance", "name":"银行服务", "weight":2},
+    {"id":"F-03", "group":"finance", "name":"商业物业", "weight":1}
+  ],
+  "scenes": [
+    {"id":"narrow","label":"少数领涨","last_bp":[320,180,-83,245,-150,-67,95,-142,-150,-30,-60,0,82,-70,-121,36,-98,-121,-50,-100,-32],"missing_amount":[]},
+    {"id":"broad","label":"普遍走强","last_bp":[172,288,125,136,210,90,270,360,175,150,90,127,40,-14,127,36,0,90,85,-70,125],"missing_amount":[]},
+    {"id":"partial","label":"资料缺失","last_bp":[null,147,-78,260,null,-123,0,125,-240,-110,-101,34,null,-150,-7,128,-41,-15,47,-12,null],"missing_amount":["C-03","D-02"]}
+  ]
+}
