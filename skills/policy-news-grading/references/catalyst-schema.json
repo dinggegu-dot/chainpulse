@@ -15,7 +15,7 @@
   ],
   "properties": {
     "catalyst_id": { "type": "string" },
-    "published_at": { "type": "string" },
+    "published_at": { "type": "string", "format": "date-time" },
     "sector_id": { "type": "string" },
     "node_id": { "type": ["string", "null"] },
     "thesis_id": { "type": ["string", "null"] },

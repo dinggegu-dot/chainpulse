@@ -31,7 +31,8 @@
     },
     "asof": {
       "type": "string",
-      "description": "YYYY-MM-DD"
+      "description": "YYYY-MM-DD",
+      "format": "date"
     },
     "disclaimer": {
       "type": "string"
@@ -62,6 +63,8 @@
         "type": "object",
         "required": [
           "node_id",
+          "parent_node_id",
+          "node_depth",
           "layer",
           "name",
           "bottleneck",
@@ -106,9 +109,9 @@
             "enum": ["L1", "L2", "L3", "L4", "L5", "L1-L2", "L2-L3", "L3-L4", "L4-L5"]
           },
           "evidence_summary": { "type": "string" },
-          "evidence_date": { "type": "string" },
+          "evidence_date": { "type": "string", "format": "date" },
           "tier": { "enum": ["A", "B", "C", "D"] },
-          "score_total": { "type": ["number", "null"] },
+          "score_total": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
           "falsification": { "type": "string" }
         }
       }

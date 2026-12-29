@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "scope": "Public observation schema showing WHAT objective dimensions the system tracks after industrial chain mapping, without exposing proprietary indicator formulas or private execution rules.",
   "layers": [
     {
       "layer_id": "macro_camp_rotation",
-      "name": "七大宏观产业阵营资金流向观察",
-      "question": "全市场资金正在向哪些实体产业阵营迁移，哪些阵营正在逆势承接？",
+      "name": "七组样本的成交份额与参与度",
+      "question": "哪些组的成交份额上升？涨幅是否集中在少数样本？",
       "camps": [
         "硬科技与 AI 算力",
         "电网与 AIDC 电力基建",
@@ -17,6 +17,9 @@
       ],
       "public_observation_fields": [
         "turnover_share_pct",
+        "valid_sample_count",
+        "positive_return_share_pct",
+        "advancing_turnover_share_pct",
         "turnover_weighted_return",
         "breadth_pct_above_trend_baseline",
         "contrarian_resilience_tag"
@@ -29,7 +32,7 @@
     {
       "layer_id": "intra_chain_relay",
       "name": "产业链内子环节景气传棒观察",
-      "question": "在同一条 AI 重构产业链内，资金与景气度正从整机/前排向哪一级上游细分卡点传导？",
+      "question": "同一条产业链内，哪些环节有新增订单或交付证据，哪些只有价格变化？",
       "zones": [
         {
           "id": "pioneer_divergence",
@@ -65,7 +68,8 @@
         "chain_node_position_and_bottleneck",
         "industrial_evidence_level_L1_to_L5",
         "catalyst_stage_P_F_B_O_E_C",
-        "turnover_liquidity_and_estimated_full_day_volume",
+        "observed_turnover_amount",
+        "estimated_full_day_turnover",
         "multi_timeframe_price_context_1m_to_monthly",
         "objective_red_team_flags"
       ],

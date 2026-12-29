@@ -1,0 +1,70 @@
+[
+  {
+    "thesis_id": "TH-AC-01",
+    "sector_id": "ai_compute_infra",
+    "node_id": "ac_l3_resin_foil",
+    "catalyst_id": "EV-AC-01",
+    "published_at": "2026-12-22T10:00:00+08:00",
+    "title": "首批小单通过验证",
+    "grade": "A",
+    "source_authority": "L2_IR_OR_SUPPLY_CHAIN",
+    "evidence_stage": "O",
+    "source_name": "合成教学记录",
+    "summary": "样板厂披露了首批材料验证结果与小批采购。尚无证据显示重复订单或现金回款。",
+    "action_on_thesis": "strengthen",
+    "entities": [
+      "EXAMPLE-AC-01"
+    ]
+  },
+  {
+    "thesis_id": "TH-GP-01",
+    "sector_id": "aidc_grid_power",
+    "node_id": "gp_l2_tap_changer",
+    "catalyst_id": "EV-GP-01",
+    "published_at": "2026-12-22T10:00:00+08:00",
+    "title": "招标规格缩小适用范围",
+    "grade": "A",
+    "source_authority": "L2_IR_OR_SUPPLY_CHAIN",
+    "evidence_stage": "B",
+    "source_name": "合成教学记录",
+    "summary": "示例招标书限定了适用的电压等级。原来覆盖全部变压器的假设需要缩小范围。",
+    "action_on_thesis": "revise",
+    "entities": [
+      "EXAMPLE-GP-01"
+    ]
+  },
+  {
+    "thesis_id": "TH-EA-01",
+    "sector_id": "embodied_ai",
+    "node_id": "ea_l2_screw",
+    "catalyst_id": "EV-EA-01",
+    "published_at": "2026-12-22T10:00:00+08:00",
+    "title": "样件通过，寿命数据待补",
+    "grade": "B",
+    "source_authority": "L3_INDUSTRY_DATA",
+    "evidence_stage": "O",
+    "source_name": "合成教学记录",
+    "summary": "合成访谈称样件通过初试，但未披露批次良率、寿命分布与采购数量。",
+    "action_on_thesis": "revise",
+    "entities": [
+      "EXAMPLE-EA-01"
+    ]
+  },
+  {
+    "thesis_id": "TH-EA-02",
+    "sector_id": "embodied_ai",
+    "node_id": "ea_l4_dfbp",
+    "catalyst_id": "EV-EA-02",
+    "published_at": "2026-12-22T10:00:00+08:00",
+    "title": "新增应用仍待交叉核实",
+    "grade": "B",
+    "source_authority": "L3_INDUSTRY_DATA",
+    "evidence_stage": "NONE",
+    "source_name": "合成教学记录",
+    "summary": "合成行业简报列出一种新用途，没有客户定点、用量或订单证据。",
+    "action_on_thesis": "new_lead",
+    "entities": [
+      "EXAMPLE-EA-02"
+    ]
+  }
+]
