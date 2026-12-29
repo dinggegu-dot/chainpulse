@@ -97,3 +97,26 @@ class HygieneTests(unittest.TestCase):
         self.assertEqual(names, ["fixtures", "data", "model", "route", "ui", "chart", "market",
                                  "intraday", "research", "lab", "app"])
         self.assertEqual(set(names), {p.stem for p in (html.parent / "showcase").glob("*.js")})
+
+    def test_resolved_paths_and_external_tab_boundaries(self):
+        import shutil
+        import re
+        from scripts.contracts import ROOT
+        from scripts.hygiene import repository_link
+        base = "https://github.com/dinggegu-dot/chainpulse"
+        self.assertTrue(repository_link(base + "/tree/main/examples"))
+        for tail in ["-other", "/../another", "/%2e%2e/another", ".example.com", "/main;alt"]:
+            self.assertFalse(repository_link(base + tail))
+        shutil.copytree(ROOT / "docs", self.docs, dirs_exist_ok=True)
+        page = self.docs / "index.html"
+        html = page.read_text(encoding="utf-8")
+        first = re.search(r'<script defer [^>]+></script>',html).group(0)
+        page.write_text(html.replace(first, first + first.replace("./showcase", "showcase")), encoding="utf-8")
+        self.assertIn("index.html: script loaded more than once", frontend(self.public))
+        for target in ["_BLANK", "newWindow"]:
+            page.write_text(html.replace('target="_blank" rel="noopener noreferrer"', f'target="{target}"'),
+                            encoding="utf-8")
+            self.assertIn("index.html: external tab retains page access", frontend(self.public))
+        page.write_text(html, encoding="utf-8")
+        (self.docs / "module.cjs").write_text('fetch("example")')
+        self.assertTrue(frontend(self.public))

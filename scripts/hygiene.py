@@ -77,6 +77,15 @@ def inside(base, source, raw):
     return target.is_relative_to(base.resolve()) and target.exists()
 
 
+def repository_link(url):
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "github.com" or parsed.params or parsed.query:
+        return False
+    if "%" in parsed.path or "\\" in parsed.path or any(seg in {".", ".."} for seg in parsed.path.split("/")):
+        return False
+    return parsed.path == "/dinggegu-dot/chainpulse" or parsed.path.startswith("/dinggegu-dot/chainpulse/")
+
+
 def links(root):
     errors = []
     for md in sorted(root.rglob("*.md")):
@@ -119,28 +128,34 @@ class Page(HTMLParser):
             self.errors.append("unexpected header override")
         if tag in {"script", "link", "img"}:
             target = fields.get("href" if tag == "link" else "src") or ""
-            if not self.csp or not inside(self.base, self.html, target):
+            parsed = urlparse(target)
+            if not self.csp or not inside(self.base, self.html, target) or parsed.params:
                 self.errors.append("asset is not local or precedes the policy")
             else:
-                asset = (self.html.parent / urlparse(target).path).resolve()
+                asset = (self.html.parent / unquote(parsed.path)).resolve()
+                if not asset.is_file():
+                    self.errors.append("asset must be a file")
+                    return
                 version = sha256(asset.read_bytes()).hexdigest()[:12]
                 types = {"script": {".js"}, "link": {".css", ".svg"}, "img": {".svg"}}
-                if (asset.suffix not in types[tag] or urlparse(target).query != "v=" + version
-                        or "srcset" in fields or urlparse(target).fragment):
+                if (asset.suffix not in types[tag] or parsed.query != "v=" + version
+                        or "srcset" in fields or parsed.fragment or "%" in parsed.path):
                     self.errors.append("unexpected resource type or stale fingerprint")
+                if tag == "script":
+                    if asset in self.loaded:
+                        self.errors.append("script loaded more than once")
+                    self.loaded.add(asset)
             if tag == "script":
                 self.in_script = True
                 if "defer" not in fields or "async" in fields:
                     self.errors.append("use ordered deferred scripts")
-                if target in self.loaded:
-                    self.errors.append("script loaded more than once")
-                self.loaded.add(target)
         if tag == "a":
             href = fields.get("href") or ""
-            if not href.startswith(("#", "https://github.com/dinggegu-dot/chainpulse")) and not inside(
-                    self.base, self.html, href):
+            if not href.startswith("#") and not repository_link(href) and not inside(self.base, self.html, href):
                 self.errors.append("invalid link")
-            if fields.get("target") == "_blank" and not {"noopener", "noreferrer"} <= set(fields.get("rel", "").split()):
+            target = (fields.get("target") or "_self").lower()
+            rel = (fields.get("rel") or "").lower().split()
+            if target not in {"_self", "_parent", "_top"} and not {"noopener", "noreferrer"} <= set(rel):
                 self.errors.append("external tab retains page access")
 
     def handle_data(self, data):
@@ -159,7 +174,7 @@ def frontend(root):
         if not path.is_file():
             continue
         ext = path.suffix.lower()
-        if ext not in {".html", ".js", ".mjs", ".css", ".svg"}:
+        if ext not in {".html", ".js", ".mjs", ".cjs", ".css", ".svg"}:
             continue
         text = path.read_text(encoding="utf-8")
         if ext == ".html":
@@ -171,7 +186,7 @@ def frontend(root):
             if not doc.loaded:
                 doc.errors.append("no page script")
             errors.extend(f"{path.name}: {msg}" for msg in doc.errors)
-        if ext in {".js", ".mjs"} and re.search(
+        if ext in {".js", ".mjs", ".cjs"} and re.search(
             r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval|document\.write|fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage)\b"
             r"|\.style\s*[.=]|setAttribute\(\s*['\"](?:style|on\w+)|new\s+Function\b", text):
             errors.append(f"{path.name}: unsafe DOM, persistence or network call")
