@@ -5,14 +5,17 @@ import argparse
 from hashlib import sha256
 import json
 import re
+import sys
 from pathlib import Path
 
-if __package__:
-    from .contracts import ROOT, load_examples
-else:
-    from contracts import ROOT, load_examples
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.contracts import ROOT, load_examples
+from scripts.overview import render
 
 OUTPUT = ROOT / "docs/showcase/fixtures.js"
+FIGURE = ROOT / "docs/assets/observation.svg"
 
 # Common shocks in basis points, independent of any exchange or real asset.
 SHOCKS = (
@@ -89,6 +92,12 @@ def main():
             return 1
     else:
         OUTPUT.write_bytes(result)
+    overview = render(payload())
+    if args.check and (not FIGURE.is_file() or FIGURE.read_bytes() != overview):
+        print("README figure is stale. Run python3 -B scripts/build_showcase.py")
+        return 1
+    if not args.check:
+        FIGURE.write_bytes(overview)
     index = ROOT / "docs/index.html"
     stamped = versioned_index()
     if args.check and index.read_bytes() != stamped:
@@ -96,7 +105,7 @@ def main():
         return 1
     if not args.check and index.read_bytes() != stamped:
         index.write_bytes(stamped)
-    print(f"{OUTPUT.relative_to(ROOT)} and page resources verified ({len(result)} bytes)")
+    print(f"{OUTPUT.relative_to(ROOT)} and README figure and page resources verified ({len(result)} bytes)")
     return 0
 
 

@@ -15,7 +15,6 @@ if __package__ in (None, ""):
 from interfaces.signal_plugin_protocol import (
     ChainNodeContext, MarketPulseFrame, ObservationSnapshot, RedTeamChecks, ReferenceNoOpSignalPlugin,
 )
-from scripts.build_showcase import payload
 
 PERIODS = (1, 5, 20)
 
@@ -113,6 +112,8 @@ def all_frames(data):
 
 
 def main():
+    from scripts.build_showcase import payload
+
     data = payload()
     market = data["market"]
     parser = argparse.ArgumentParser(description=__doc__)

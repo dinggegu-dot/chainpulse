@@ -28,6 +28,8 @@ def examples():
         return ["expected three public boards"]
     if build_showcase.OUTPUT.read_bytes() != build_showcase.source().encode("utf-8"):
         return ["outdated fixtures, run python3 -B scripts/build_showcase.py"]
+    if build_showcase.FIGURE.read_bytes() != build_showcase.render(build_showcase.payload()):
+        return ["outdated README figure, run python3 -B scripts/build_showcase.py"]
     if (ROOT / "docs/index.html").read_bytes() != build_showcase.versioned_index():
         return ["stale asset versions, run python3 -B scripts/build_showcase.py"]
     return []
