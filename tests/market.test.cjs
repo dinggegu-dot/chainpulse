@@ -138,7 +138,7 @@ test("25 个节点都可还原路径，无映射时旧档案不能跟随", () =>
       const path = M.path(chosen.chain, chosen.node);
       assert.equal(path.length, node.node_depth);
       assert.equal(path.at(-1).node_id, node.node_id);
-      const before = {...route.defaults, ...chosen, page:"chains", group:"grid", sort:"label", dir:1,
+      const before = {...route.defaults, ...chosen, page:"chains", group:chosen.group, sort:"label", dir:1,
         day:14, plot:"width", n:5, tool:"bus", scene:"partial"};
       const url = route.url({...before, query:"excluded", points:[1], checks:["yes"]});
       assert.doesNotMatch(url, /excluded|points|checks/);
@@ -276,4 +276,21 @@ test("链内按同日比较不同窗口，缺成交时停止份额变化，未�
       }
     }
   }
+});
+
+test("七组在市场、图谱与档案之间可往返，对照组不冒用其他企业", () => {
+  for (const group of M.groups) {
+    const state = {...route.defaults,...route.selectGroup(group.id)};
+    for (const page of ["pulse","chains","boundary","skills"]) {
+      const url = route.url(state,page);
+      assert.doesNotMatch(url,/null|undefined/);
+      const loaded = route.read(url);
+      assert.deepEqual(loaded,{...state,page});
+      if (group.chain) assert.equal(M.role(loaded.entity).sector, group.chain);
+      else assert.equal(loaded.entity, null);
+    }
+  }
+  assert.equal(route.read("#pulse?group=grid&entity=EXAMPLE-AC-01").entity, "EXAMPLE-GP-01");
+  assert.equal(route.read("#boundary?group=grid&entity=EXAMPLE-AC-01").group, "compute");
+  assert.equal(route.read("#chains?group=staples").node, null);
 });

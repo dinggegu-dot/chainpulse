@@ -72,9 +72,6 @@ window.ChainResearch = (() => {
   }
   function mapPage(s,{change,go}){
     const chain=M.board(s.chain);
-    const current=M.node(s.chain,s.node);
-    const primary=chain.main_contradictions.find(c=>c.priority==="primary");
-    const actor=M.roles.find(r=>r.node_id===current.node_id&&r.sector===s.chain);
     const pick=row=>{
       for(const part of M.path(s.chain,row.node_id))s.folded.delete(part.node_id);
       change({node:row.node_id},"part");
@@ -83,6 +80,16 @@ window.ChainResearch = (() => {
       const role=M.roles.find(r=>r.sector===id);
       change({chain:id,node:role.node_id,entity:role.entity_id,query:"",folded:new Set()});
     },"chain","scenario");
+    if(!chain){
+      const group=M.groups.find(g=>g.id===s.group);
+      return h("div","view",scope("产业图谱","市场对照组",group.label,select),
+        h("section","surface tool-pane",heading("这个分组未绑定产业图谱"),
+          hint("可以返回市场继续核对组内表现，或从上方切换到已有的产业样板。"),
+          button([icon("back"),"返回市场观察"],()=>go("pulse"),"accent-link","back-to-market")));
+    }
+    const current=M.node(s.chain,s.node);
+    const actor=M.roles.find(r=>r.node_id===current.node_id&&r.sector===s.chain);
+    const primary=chain.main_contradictions.find(c=>c.priority==="primary");
     const title=scope("产业图谱","公开样板 · "+chain.asof,M.sectorName(s.chain),select);
     const path=M.path(s.chain,s.node);
     const back=button([icon("back",15),"返回节点列表"],()=>{
@@ -142,10 +149,11 @@ window.ChainResearch = (() => {
     const record=M.research(s.entity);
     if(!record){
       const node=M.node(s.chain,s.node);
-      return h("div","view",scope("观察档案","未绑定样板","这个环节还没有企业档案",sceneControls(s,change)),
-        h("section","surface tool-pane",heading(node.name),
-          hint("当前节点可查产品与约束。要核对行情、事件和风险，请主动选择下方的示范角色。"),
-          button([icon("back"),"返回"+M.sectorName(s.chain)],()=>go("chains"),"accent-link","back-to-part")),
+      const group=M.groups.find(g=>g.id===s.group);
+      return h("div","view",scope("观察档案","未绑定样板",node?"这个环节还没有企业档案":"对照组没有企业档案",sceneControls(s,change)),
+        h("section","surface tool-pane",heading(node?.name||group.label),
+          hint((node?"当前节点可查产品与约束。":"本组仅用于市场对照。")+"要核对行情、事件和风险，请选择下方的示范角色。"),
+          button([icon("back"),node?"返回"+group.label:"返回市场观察"],()=>go(node?"chains":"pulse"),"accent-link","back-to-part")),
         roleChoices(s,entity=>change({entity})));
     }
     const {who,part,idea,trail}=record;

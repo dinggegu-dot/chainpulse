@@ -93,7 +93,7 @@ window.ChainMarket = (() => {
         h("h3","",idea.title+"？"),action);
     }else{
       note=h("div","evidence-link",h("h3","","市场对照组"),hint("本组没有绑定企业样板，价格不能补足产业化证据。"),
-        button(["浏览已有产业图谱",icon("arrow")],()=>go("chains"),"accent-link","explore"));
+        button(["选择其他产业图谱",icon("arrow")],()=>go("chains"),"accent-link","explore"));
     }
     const panel=h("aside","group-detail",header,list,hint("成交按示意单位列示。带箭头的成员可打开档案。"),note);
     panel.id="focus-group";panel.tabIndex=-1;

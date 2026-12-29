@@ -27,6 +27,8 @@
       Object.assign(patch,route.selectRole(patch.entity));
     }else if(patch.node){
       Object.assign(patch,route.selection(patch.chain||state.chain,patch.node));
+    }else if(patch.group&&patch.group!==state.group){
+      Object.assign(patch,route.selectGroup(patch.group));
     }
   }
   function updateNav(){
